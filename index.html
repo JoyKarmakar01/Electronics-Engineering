@@ -1,0 +1,3346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Microcontrollers — ES209 | ICFAI University, Tripura</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-dark: #0a2463;
+    --blue-mid: #1e4db7;
+    --blue-light: #3a7bd5;
+    --blue-pale: #e8f0fb;
+    --blue-line: #b8cef5;
+    --accent: #d64e12;
+    --text: #1a1a2e;
+    --text-sec: #4a5568;
+    --bg: #f9faff;
+    --white: #ffffff;
+    --border: #dce6f5;
+    --shadow: 0 2px 12px rgba(10,36,99,0.09);
+    --shadow-hover: 0 6px 24px rgba(10,36,99,0.16);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--blue-dark);
+    color: var(--white);
+    padding: 0;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+  }
+  .header-top {
+    background: var(--blue-mid);
+    padding: 8px 32px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: 13px;
+  }
+  .header-top .badge {
+    background: var(--accent); color: #fff;
+    padding: 2px 10px; border-radius: 3px; font-weight: 600; font-size: 12px;
+  }
+  .header-main {
+    padding: 12px 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .site-title { font-family: 'Merriweather', serif; font-size: 1.25rem; font-weight: 700; }
+  .site-title span { color: #93c5fd; }
+  .site-subtitle { font-size: 12px; opacity: 0.75; margin-top: 2px; }
+
+  /* ── NAV ── */
+  nav { background: #0e2f7a; border-top: 1px solid rgba(255,255,255,0.08); }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; padding: 0 24px; margin: 0; }
+  nav ul li a {
+    display: block; padding: 11px 14px;
+    color: #cbd5e8; text-decoration: none; font-size: 13.5px; font-weight: 500;
+    transition: background 0.18s, color 0.18s;
+    border-bottom: 2px solid transparent;
+  }
+  nav ul li a:hover, nav ul li a.active {
+    color: #fff; background: rgba(255,255,255,0.07);
+    border-bottom-color: #60a5fa;
+  }
+
+  /* ── LAYOUT ── */
+  .page { display: none; }
+  .page.active { display: block; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── HERO (Home) ── */
+  .hero {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 60%, #1a5fa8 100%);
+    color: var(--white); padding: 60px 32px 48px;
+    text-align: center;
+  }
+  .hero h1 { font-family: 'Merriweather', serif; font-size: 2.2rem; margin-bottom: 12px; }
+  .hero p { font-size: 1.1rem; opacity: 0.85; max-width: 640px; margin: 0 auto 28px; }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+  }
+  .hero-meta .chip {
+    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.22);
+    padding: 6px 16px; border-radius: 20px; font-size: 13px;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px;
+    margin-top: 32px;
+  }
+  .card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 6px; padding: 22px 20px;
+    box-shadow: var(--shadow); cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    text-decoration: none; color: inherit; display: block;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); border-color: var(--blue-light); }
+  .card-icon { font-size: 1.9rem; margin-bottom: 10px; }
+  .card h3 { font-size: 1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px; }
+  .card p { font-size: 0.85rem; color: var(--text-sec); }
+
+  /* ── CONTENT PAGES ── */
+  .page-hero {
+    background: linear-gradient(90deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+    color: #fff; padding: 32px;
+  }
+  .page-hero h1 { font-family: 'Merriweather', serif; font-size: 1.7rem; }
+  .page-hero .breadcrumb { font-size: 12px; opacity: 0.7; margin-bottom: 8px; }
+  .page-body { padding: 36px 0 48px; }
+
+  /* ── SECTION TYPOGRAPHY ── */
+  h2.sec { font-family: 'Merriweather', serif; font-size: 1.3rem; color: var(--blue-dark); margin: 32px 0 12px; border-left: 4px solid var(--blue-light); padding-left: 14px; }
+  h3.sub { font-size: 1.05rem; font-weight: 700; color: var(--blue-mid); margin: 20px 0 8px; }
+  p.body { margin-bottom: 14px; color: var(--text-sec); }
+
+  /* ── DEFINITION BOX ── */
+  .def-box {
+    background: var(--blue-pale); border-left: 4px solid var(--blue-mid);
+    border-radius: 4px; padding: 16px 20px; margin: 16px 0;
+  }
+  .def-box strong { display: block; color: var(--blue-dark); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+
+  /* ── TABLE ── */
+  table.content-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+  table.content-table th { background: var(--blue-dark); color: #fff; padding: 10px 14px; text-align: left; }
+  table.content-table td { padding: 9px 14px; border: 1px solid var(--border); }
+  table.content-table tr:nth-child(even) td { background: var(--blue-pale); }
+
+  /* ── DIAGRAM / ASCII ── */
+  .diagram {
+    background: #0f1f4a; color: #a8d8ea;
+    font-family: 'Source Code Pro', monospace; font-size: 0.82rem;
+    padding: 22px 24px; border-radius: 6px; margin: 18px 0;
+    overflow-x: auto; line-height: 1.6;
+    border: 1px solid #1a3a6e;
+  }
+  .diagram .comment { color: #5a9fd4; }
+  .diagram .label { color: #f0c040; }
+  .diagram .arrow { color: #7affc8; }
+
+  /* ── INFO GRID ── */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
+  .info-card { background: var(--white); border: 1px solid var(--border); border-radius: 5px; padding: 16px 18px; }
+  .info-card h4 { color: var(--blue-dark); font-size: 0.95rem; margin-bottom: 5px; }
+  .info-card p { font-size: 0.84rem; color: var(--text-sec); }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight { background: #fff7ed; border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 4px; margin: 16px 0; font-size: 0.9rem; }
+
+  /* ── QUIZ ── */
+  .quiz-q { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 20px; margin-bottom: 18px; }
+  .quiz-q p { font-weight: 600; margin-bottom: 12px; }
+  .quiz-q label { display: flex; align-items: center; gap: 10px; padding: 7px 0; cursor: pointer; font-size: 0.9rem; }
+  .quiz-q label input { accent-color: var(--blue-mid); }
+  .quiz-result { display: none; margin-top: 8px; padding: 8px 14px; border-radius: 4px; font-size: 0.88rem; font-weight: 600; }
+  .quiz-result.correct { background: #dcfce7; color: #15803d; }
+  .quiz-result.wrong { background: #fee2e2; color: #b91c1c; }
+  .btn { background: var(--blue-mid); color: #fff; border: none; padding: 10px 24px; border-radius: 4px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: background 0.18s; }
+  .btn:hover { background: var(--blue-dark); }
+
+  /* ── GALLERY ── */
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; }
+  .gallery-item { background: var(--white); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .gallery-img { background: var(--blue-pale); height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+  .gallery-info { padding: 14px 16px; }
+  .gallery-info h4 { font-size: 0.95rem; color: var(--blue-dark); margin-bottom: 4px; }
+  .gallery-info p { font-size: 0.82rem; color: var(--text-sec); }
+
+  /* ── TIMELINE ── */
+  .timeline { border-left: 3px solid var(--blue-line); padding-left: 24px; margin: 16px 0; }
+  .timeline-item { position: relative; margin-bottom: 24px; }
+  .timeline-item::before { content: ''; position: absolute; left: -31px; top: 6px; width: 12px; height: 12px; background: var(--blue-mid); border-radius: 50%; border: 2px solid var(--white); box-shadow: 0 0 0 2px var(--blue-mid); }
+  .timeline-item .year { font-size: 0.8rem; font-weight: 700; color: var(--blue-mid); text-transform: uppercase; letter-spacing: 0.05em; }
+  .timeline-item h4 { font-size: 0.95rem; margin: 2px 0 4px; }
+  .timeline-item p { font-size: 0.86rem; color: var(--text-sec); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--blue-dark); color: rgba(255,255,255,0.65); text-align: center; padding: 22px 16px; font-size: 0.83rem; margin-top: 0; }
+  footer strong { color: #93c5fd; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 640px) {
+    .hero h1 { font-size: 1.5rem; }
+    .header-main { flex-direction: column; align-items: flex-start; }
+    nav ul li a { padding: 9px 10px; font-size: 12.5px; }
+  }
+  /* Modern refresh overrides */
+  :root {
+    --blue-dark: #081833;
+    --blue-mid: #0d2450;
+    --blue-light: #2f80ed;
+    --blue-pale: #eef6ff;
+    --blue-line: rgba(13, 36, 80, 0.16);
+    --accent: #ff7a18;
+    --text: #10213b;
+    --text-sec: #5e6b82;
+    --bg: #f3f8ff;
+    --white: #ffffff;
+    --border: rgba(17, 33, 59, 0.08);
+    --shadow: 0 18px 45px rgba(8, 24, 51, 0.08);
+    --shadow-hover: 0 24px 60px rgba(16, 41, 94, 0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(47, 128, 237, 0.16), transparent 28%),
+      radial-gradient(circle at 85% 10%, rgba(97, 214, 255, 0.22), transparent 22%),
+      radial-gradient(circle at 50% 100%, rgba(255, 122, 24, 0.08), transparent 28%),
+      linear-gradient(180deg, #eef5ff 0%, #f6faff 46%, #f9fbff 100%);
+    min-height: 100vh;
+    line-height: 1.75;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)),
+      repeating-linear-gradient(90deg, rgba(13, 36, 80, 0.03) 0, rgba(13, 36, 80, 0.03) 1px, transparent 1px, transparent 96px),
+      repeating-linear-gradient(0deg, rgba(13, 36, 80, 0.03) 0, rgba(13, 36, 80, 0.03) 1px, transparent 1px, transparent 96px);
+    opacity: 0.45;
+  }
+
+  a { color: inherit; }
+
+  .site-header {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(17, 33, 59, 0.08);
+    box-shadow: 0 10px 24px rgba(8, 24, 51, 0.08);
+    transition: transform 0.28s ease, box-shadow 0.24s ease, background 0.24s ease;
+    will-change: transform;
+  }
+
+  .site-header.is-hidden {
+    transform: translateY(calc(-100% - 8px));
+    box-shadow: none;
+  }
+
+  .header-top {
+    background: linear-gradient(90deg, rgba(47, 128, 237, 0.22), rgba(63, 208, 182, 0.12));
+    padding: 7px 28px;
+    color: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .header-top .badge {
+    background: linear-gradient(135deg, var(--accent), #ff9f4d);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .header-main {
+    padding: 11px 28px;
+  }
+
+  .site-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: -0.04em;
+    color: #fff;
+    line-height: 1.1;
+  }
+
+  .site-title span { color: #8dddff; }
+
+  .site-subtitle {
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  nav {
+    background: transparent;
+    border-top: none;
+  }
+
+  nav ul {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: max-content;
+    min-width: 100%;
+    gap: 2px;
+    padding: 8px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav ul::-webkit-scrollbar { display: none; }
+
+  nav ul li a {
+    padding: 8px 10px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  nav ul li a:hover,
+  nav ul li a.active {
+    background: rgba(47, 128, 237, 0.08);
+    border-bottom-color: transparent;
+    border-color: rgba(47, 128, 237, 0.14);
+    color: var(--blue-mid);
+  }
+
+  .page.active {
+    animation: pageReveal 0.5s ease;
+  }
+
+  .container {
+    max-width: 1180px;
+    position: relative;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #081833 0%, #0f2b63 48%, #1355a2 100%);
+    padding: 88px 0 74px;
+    text-align: left;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    left: -100px;
+    bottom: -120px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(97, 214, 255, 0.26) 0, rgba(97, 214, 255, 0) 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -40px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(255, 215, 106, 0.18), rgba(255, 122, 24, 0) 62%);
+  }
+
+  .hero-shell {
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.9fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .hero-copy { max-width: 700px; }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.06em;
+    margin-bottom: 16px;
+    max-width: 12ch;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 640px;
+    margin: 0 0 24px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fff, #dff1ff);
+    color: var(--blue-mid);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.16);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .hero-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.22);
+  }
+
+  .hero-btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    box-shadow: none;
+  }
+
+  .hero-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+  }
+
+  .hero-meta {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .hero-meta .chip {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .hero-panel {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 25px 60px rgba(5, 14, 38, 0.26);
+    backdrop-filter: blur(14px);
+    animation: floatPanel 8s ease-in-out infinite;
+  }
+
+  .hero-panel::after {
+    content: '';
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  }
+
+  .hero-panel-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #8dddff;
+    margin-bottom: 12px;
+  }
+
+  .hero-panel h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+
+  .hero-panel p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.94rem;
+    margin: 0;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 18px;
+  }
+
+  .hero-stats div {
+    background: rgba(7, 18, 45, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 14px 12px;
+  }
+
+  .hero-stats strong {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.55rem;
+    letter-spacing: -0.04em;
+  }
+
+  .hero-stats span {
+    display: block;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .home-shell {
+    margin-top: -34px;
+    padding-bottom: 56px;
+  }
+
+  .cards-grid {
+    grid-auto-flow: dense;
+    gap: 18px;
+  }
+
+  .card {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 249, 255, 0.92));
+    border: 1px solid rgba(17, 33, 59, 0.08);
+    border-radius: 22px;
+    padding: 24px 22px;
+    box-shadow: 0 12px 30px rgba(11, 31, 77, 0.08);
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue-light), #61d6ff, var(--accent));
+    opacity: 0.95;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    right: -30px;
+    bottom: -40px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(97, 214, 255, 0.18), rgba(97, 214, 255, 0) 72%);
+    z-index: -1;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(47, 128, 237, 0.22);
+  }
+
+  .cards-grid .card:first-child {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(229, 242, 255, 0.96));
+  }
+
+  .card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.02rem;
+    letter-spacing: -0.02em;
+  }
+
+  .card p { font-size: 0.88rem; }
+
+  .about-panel {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(234, 243, 255, 0.94));
+    border: 1px solid rgba(22, 66, 163, 0.12);
+    border-radius: 26px;
+    padding: 24px 28px;
+    margin: 36px 0 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .about-panel strong {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--blue-mid);
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+
+  .about-panel p {
+    margin-top: 10px;
+    font-size: 0.94rem;
+    color: var(--text-sec);
+  }
+
+  .about-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .about-meta span {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(47, 128, 237, 0.08);
+    border: 1px solid rgba(22, 66, 163, 0.1);
+    font-size: 0.82rem;
+    color: var(--blue-mid);
+  }
+
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #0c2148 0%, #144195 55%, #1d73c9 100%);
+    padding: 42px 0 62px;
+  }
+
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    right: -120px;
+    bottom: -120px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(97, 214, 255, 0.25), rgba(97, 214, 255, 0) 68%);
+  }
+
+  .page-hero .container { z-index: 1; }
+
+  .page-hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.15rem;
+    letter-spacing: -0.05em;
+  }
+
+  .page-hero .breadcrumb {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.74;
+    margin-bottom: 10px;
+  }
+
+  .page-body {
+    margin-top: -28px;
+    margin-bottom: 56px;
+    padding: 34px 34px 44px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(249, 252, 255, 0.95));
+    border: 1px solid rgba(17, 33, 59, 0.08);
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+  }
+
+  h2.sec {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.38rem;
+    letter-spacing: -0.03em;
+    margin: 32px 0 14px;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  h2.sec::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-light), #61d6ff);
+    box-shadow: 0 0 0 8px rgba(47, 128, 237, 0.08);
+    flex: 0 0 auto;
+  }
+
+  h3.sub {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    color: #153a7a;
+    margin: 20px 0 10px;
+    letter-spacing: -0.02em;
+  }
+
+  p.body {
+    margin-bottom: 16px;
+    color: var(--text-sec);
+  }
+
+  .def-box {
+    background: linear-gradient(135deg, rgba(232, 242, 255, 0.95), rgba(245, 249, 255, 0.96));
+    border: 1px solid rgba(22, 66, 163, 0.12);
+    border-left: none;
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    box-shadow: 0 10px 24px rgba(12, 33, 72, 0.04);
+  }
+
+  .def-box strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(22, 66, 163, 0.1);
+    color: var(--blue-mid);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+  }
+
+  table.content-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.92rem;
+    background: var(--white);
+    border: 1px solid rgba(17, 33, 59, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(8, 24, 51, 0.06);
+  }
+
+  table.content-table th {
+    background: linear-gradient(90deg, var(--blue-mid), #1953b9);
+    padding: 12px 16px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  table.content-table th:last-child { border-right: none; }
+
+  table.content-table td {
+    padding: 11px 16px;
+    border-top: 1px solid rgba(17, 33, 59, 0.08);
+    border-right: 1px solid rgba(17, 33, 59, 0.08);
+  }
+
+  table.content-table td:last-child { border-right: none; }
+
+  table.content-table tr:nth-child(even) td { background: rgba(237, 244, 255, 0.8); }
+
+  .diagram {
+    background: linear-gradient(180deg, #071836 0%, #0c2352 100%);
+    color: #c8eaff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.83rem;
+    padding: 24px 26px;
+    border-radius: 22px;
+    margin: 20px 0;
+    line-height: 1.65;
+    border: 1px solid rgba(97, 214, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 35px rgba(7, 24, 54, 0.2);
+    display: none !important;
+  }
+
+  .diagram .comment { color: #76b9ff; }
+  .diagram .label { color: #ffd76a; }
+  .diagram .arrow { color: #5de2c7; }
+
+  .content-figure {
+    margin: 22px 0 28px;
+    padding: 16px;
+    background: linear-gradient(180deg, #ffffff, #f5f9ff);
+    border: 1px solid rgba(17, 33, 59, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(11, 31, 77, 0.08);
+  }
+
+  .content-figure.compact {
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .content-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .content-figure figcaption {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--text-sec);
+    text-align: center;
+  }
+
+  .history-image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 22px 0 28px;
+  }
+
+  .history-image-grid .content-figure,
+  .milestone-card {
+    margin: 0;
+  }
+
+  .history-image-grid .content-figure img,
+  .milestone-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    padding: 10px;
+    background: linear-gradient(180deg, #ffffff, #f7fbff);
+  }
+
+  .history-era-grid,
+  .milestone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin: 20px 0 28px;
+  }
+
+  .history-era-grid .info-card {
+    padding-left: 20px;
+  }
+
+  .history-era-grid .info-card::before {
+    width: 5px;
+  }
+
+  .history-era-grid .info-card p,
+  .milestone-card p {
+    font-size: 0.86rem;
+    color: var(--text-sec);
+    margin-bottom: 8px;
+  }
+
+  .history-era-grid .info-card p:last-child,
+  .milestone-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .milestone-card {
+    background: linear-gradient(180deg, #fff, #f7fbff);
+    border: 1px solid rgba(17, 33, 59, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(11, 31, 77, 0.08);
+    overflow: hidden;
+  }
+
+  .milestone-body {
+    padding: 18px 18px 20px;
+  }
+
+  .milestone-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(47, 128, 237, 0.08);
+    border: 1px solid rgba(47, 128, 237, 0.12);
+    color: var(--blue-mid);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .milestone-body h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.04rem;
+    color: var(--blue-mid);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .type-card-grid,
+  .type-family-grid,
+  .type-jump-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 18px 0 28px;
+  }
+
+  .type-card {
+    background: linear-gradient(180deg, #ffffff, #f6faff);
+    border: 1px solid rgba(17, 33, 59, 0.08);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 12px 30px rgba(11, 31, 77, 0.08);
+  }
+
+  .type-card h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    color: var(--blue-mid);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .type-card p {
+    font-size: 0.86rem;
+    color: var(--text-sec);
+    margin-bottom: 8px;
+  }
+
+  .type-card p:last-child { margin-bottom: 0; }
+
+  .type-kicker {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(47, 128, 237, 0.08);
+    border: 1px solid rgba(47, 128, 237, 0.12);
+    color: var(--blue-mid);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .type-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+
+  .type-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(8, 24, 51, 0.05);
+    border: 1px solid rgba(8, 24, 51, 0.08);
+    color: var(--text);
+    font-size: 0.77rem;
+    font-weight: 600;
+  }
+
+  .type-link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .type-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: rgba(47, 128, 237, 0.08);
+    border: 1px solid rgba(47, 128, 237, 0.14);
+    color: var(--blue-mid);
+    text-decoration: none;
+    font-size: 0.81rem;
+    font-weight: 700;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .type-link:hover {
+    transform: translateY(-1px);
+    background: rgba(47, 128, 237, 0.14);
+    border-color: rgba(47, 128, 237, 0.22);
+  }
+
+  .type-jump-card {
+    padding: 18px 18px 16px;
+    border-radius: 22px;
+  }
+
+  .type-jump-card h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.98rem;
+    color: var(--blue-mid);
+    margin-bottom: 6px;
+  }
+
+  .type-jump-card p {
+    font-size: 0.84rem;
+    color: var(--text-sec);
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+
+  .info-card {
+    position: relative;
+    background: linear-gradient(180deg, #fff, #f5f9ff);
+    border: 1px solid rgba(17, 33, 59, 0.08);
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 12px 30px rgba(11, 31, 77, 0.08);
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--blue-light), #3fd0b6, var(--accent));
+  }
+
+  .info-card h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.98rem;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .info-card p { font-size: 0.86rem; }
+
+  .highlight {
+    background: linear-gradient(135deg, rgba(255, 244, 231, 0.94), rgba(255, 250, 244, 0.98));
+    border: 1px solid rgba(255, 122, 24, 0.18);
+    border-left: none;
+    border-radius: 20px;
+    padding: 16px 18px;
+    margin: 18px 0;
+    box-shadow: 0 10px 24px rgba(255, 122, 24, 0.08);
+  }
+
+  .quiz-q {
+    background: linear-gradient(180deg, #fff, #f8fbff);
+    border: 1px solid rgba(17, 33, 59, 0.08);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 12px 30px rgba(11, 31, 77, 0.08);
+  }
+
+  .quiz-q p {
+    color: var(--blue-mid);
+    font-weight: 700;
+  }
+
+  .quiz-q label {
+    padding: 10px 12px;
+    border-radius: 12px;
+    transition: background 0.18s ease;
+  }
+
+  .quiz-q label:hover { background: rgba(47, 128, 237, 0.06); }
+
+  .quiz-q label input { accent-color: var(--blue-light); }
+
+  .quiz-result {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-weight: 700;
+  }
+
+  .btn {
+    background: linear-gradient(135deg, #13429f, #2f80ed);
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    box-shadow: 0 16px 30px rgba(19, 66, 159, 0.24);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .btn:hover {
+    background: linear-gradient(135deg, #13429f, #2f80ed);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 34px rgba(19, 66, 159, 0.28);
+  }
+
+  .gallery-grid { margin-top: 24px; }
+
+  .gallery-item {
+    background: linear-gradient(180deg, #fff, #f7fbff);
+    border: 1px solid rgba(17, 33, 59, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(11, 31, 77, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .gallery-img {
+    position: relative;
+    background: linear-gradient(135deg, #e1efff, #f3f9ff 62%, #e7fbff);
+    height: 180px;
+    font-size: 3.9rem;
+  }
+
+  .gallery-img::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+  }
+
+  .gallery-info {
+    padding: 16px 18px 18px;
+  }
+
+  .gallery-info h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.98rem;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .timeline {
+    border-left: none;
+    padding-left: 0;
+    display: grid;
+    gap: 18px;
+    margin: 18px 0;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 0;
+    padding: 18px 18px 18px 24px;
+    background: linear-gradient(180deg, #fff, #f8fbff);
+    border: 1px solid rgba(17, 33, 59, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(11, 31, 77, 0.08);
+  }
+
+  .timeline-item::before {
+    left: 16px;
+    top: 22px;
+    width: 10px;
+    height: 10px;
+    background: var(--blue-light);
+    border: none;
+    box-shadow: 0 0 0 8px rgba(47, 128, 237, 0.12);
+  }
+
+  .timeline-item::after {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 36px;
+    bottom: -18px;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(47, 128, 237, 0.35), rgba(47, 128, 237, 0));
+  }
+
+  .timeline-item:last-child::after { display: none; }
+
+  .timeline-item .year,
+  .timeline-item h4,
+  .timeline-item p { padding-left: 20px; }
+
+  .timeline-item .year {
+    color: #153a7a;
+    letter-spacing: 0.08em;
+  }
+
+  .timeline-item h4 {
+    color: var(--blue-mid);
+    margin: 4px 0 6px;
+  }
+
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    background: #081833;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .site-footer::before {
+    display: none;
+  }
+
+  .footer-minimal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 16px 18px;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  .footer-minimal strong {
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+  }
+
+  .footer-minimal span {
+    opacity: 0.86;
+  }
+
+  .footer-grid {
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 32px 24px;
+    align-items: flex-start;
+  }
+
+  .footer-brand { max-width: 560px; }
+
+  .footer-kicker {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8dddff;
+    margin-bottom: 12px;
+  }
+
+  .footer-brand strong {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .footer-brand p { color: rgba(255, 255, 255, 0.74); }
+
+  .footer-meta {
+    display: grid;
+    gap: 10px;
+    min-width: 260px;
+  }
+
+  .footer-meta span {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  footer strong { color: #fff; }
+
+  :focus-visible {
+    outline: 2px solid #61d6ff;
+    outline-offset: 3px;
+  }
+
+  @keyframes pageReveal {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes floatPanel {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  @media (max-width: 980px) {
+    .hero-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .hero h1 { max-width: none; }
+    .home-shell { margin-top: -24px; }
+    .cards-grid .card:first-child { grid-column: span 1; }
+  }
+
+  @media (max-width: 780px) {
+    .page-body {
+      padding: 28px 22px 36px;
+      border-radius: 24px;
+    }
+
+    .page-hero { padding: 36px 0 52px; }
+    .hero { padding: 76px 0 64px; }
+    .hero-stats { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 0 18px; }
+
+    .header-top {
+      padding: 7px 18px;
+      flex-wrap: wrap;
+    }
+
+    .header-main {
+      padding: 10px 18px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .site-title { font-size: 1.08rem; }
+    .site-subtitle { font-size: 10px; }
+    nav ul { padding: 6px 14px 10px; }
+    nav ul li a { padding: 7px 10px; font-size: 12px; }
+    .hero h1 { font-size: 2.15rem; }
+    .hero-actions, .hero-meta { gap: 10px; }
+    .hero-btn { width: 100%; }
+    .hero-panel { padding: 22px; border-radius: 22px; }
+    .page-hero h1 { font-size: 1.68rem; }
+    h2.sec { font-size: 1.2rem; }
+    .gallery-img { height: 160px; }
+    .footer-grid { padding: 28px 18px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="site-header">
+  <nav>
+    <ul>
+      <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+      <li><a href="#" class="nav-link" data-page="intro">1. Intro</a></li>
+      <li><a href="#" class="nav-link" data-page="history">2. History</a></li>
+      <li><a href="#" class="nav-link" data-page="types">3. Types</a></li>
+      <li><a href="#" class="nav-link" data-page="ai-embedded">4. Embedded AI</a></li>
+      <li><a href="#" class="nav-link" data-page="arduino">5. Arduino/RPi</a></li>
+      <li><a href="#" class="nav-link" data-page="applications">6. Applications</a></li>
+      <li><a href="#" class="nav-link" data-page="future">7. Future</a></li>
+      <li><a href="#" class="nav-link" data-page="architecture">8. Architecture</a></li>
+      <li><a href="#" class="nav-link" data-page="roadmap">9. Roadmap</a></li>
+      <li><a href="#" class="nav-link" data-page="security">10. Security</a></li>
+      <li><a href="#" class="nav-link" data-page="testing">11. Testing</a></li>
+      <li><a href="#" class="nav-link" data-page="conclusion">12. Conclusion</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE: HOME                                -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="container hero-shell">
+      <div class="hero-copy">
+        <div class="hero-kicker">ES209 Academic Showcase</div>
+      <h1>Artificial Intelligence &amp; Microcontrollers</h1>
+      <p>A comprehensive academic project on the convergence of AI and embedded microcontroller systems — from foundational concepts to real-world deployments.</p>
+      <div class="hero-actions">
+        <a href="#" class="hero-btn nav-card" data-page="intro">Start Project Tour</a>
+        <a href="#" class="hero-btn hero-btn-secondary nav-card" data-page="roadmap">Open Deployment Roadmap</a>
+      </div>
+      <div class="hero-meta">
+        <span class="chip">📘 Subject: Digital Electronics &amp; Micro Processors</span>
+        <span class="chip">🔖 Code: ES209</span>
+        <span class="chip">🏫 ICFAI University, Tripura</span>
+        <span class="chip">🎓 BCA 3rd Year · Sem II · Section B</span>
+      </div>
+      </div>
+      <div class="hero-panel">
+        <span class="hero-panel-label">Project Snapshot</span>
+        <h3>Modern coursework presentation for embedded AI and microcontroller systems.</h3>
+        <div class="hero-stats">
+          <div><strong>12</strong><span>Structured sections</span></div>
+          <div><strong>20+</strong><span>Detailed tables</span></div>
+          <div><strong>30+</strong><span>Applied insights</span></div>
+        </div>
+        <p>From MCU fundamentals to TinyML deployment, this project now reads more like a showcase site than a plain classroom page.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container home-shell">
+    <div class="cards-grid" style="margin-top:36px;">
+      <a class="card nav-card" data-page="intro"><div class="card-icon">📖</div><h3>1. Introduction</h3><p>What are AI &amp; Microcontrollers? Core definitions and overview.</p></a>
+      <a class="card nav-card" data-page="history"><div class="card-icon">📅</div><h3>2. History &amp; Evolution</h3><p>Timeline from early embedded chips to modern AI-enabled MCUs.</p></a>
+      <a class="card nav-card" data-page="types"><div class="card-icon">🔲</div><h3>3. Types of Microcontrollers</h3><p>Classification by bit-width, architecture, and memory.</p></a>
+      <a class="card nav-card" data-page="ai-embedded"><div class="card-icon">🧠</div><h3>4. AI in Embedded Systems</h3><p>TinyML, Edge AI, and neural network inference on MCUs.</p></a>
+      <a class="card nav-card" data-page="arduino"><div class="card-icon">⚡</div><h3>5. Arduino &amp; Raspberry Pi</h3><p>Popular prototyping platforms and their AI capabilities.</p></a>
+      <a class="card nav-card" data-page="applications"><div class="card-icon">🌐</div><h3>6. Real-world Applications</h3><p>Healthcare, smart home, agriculture, robotics, and more.</p></a>
+      <a class="card nav-card" data-page="future"><div class="card-icon">🚀</div><h3>7. Future Trends</h3><p>Neuromorphic chips, AIoT, and the road ahead.</p></a>
+      <a class="card nav-card" data-page="architecture"><div class="card-icon">🏗️</div><h3>8. Architecture Deep-Dive</h3><p>Internal structure: CPU, memory, I/O, buses.</p></a>
+      <a class="card nav-card" data-page="roadmap"><div class="card-icon">🧭</div><h3>9. Deployment Roadmap</h3><p>System blueprint, validation flow, security checklist, and capstone expansion ideas.</p></a>
+      <a class="card nav-card" data-page="security"><div class="card-icon">🔒</div><h3>10. Security &amp; Reliability</h3><p>Safe boot, OTA updates, fail-safe control, and embedded AI protection methods.</p></a>
+      <a class="card nav-card" data-page="testing"><div class="card-icon">🧪</div><h3>11. Testing &amp; Validation</h3><p>Latency, memory, power, field testing, and deployment-readiness checklists.</p></a>
+      <a class="card nav-card" data-page="conclusion"><div class="card-icon">🎓</div><h3>12. Conclusion &amp; Viva</h3><p>Key takeaways, project summary, likely viva questions, and extension ideas.</p></a>
+    </div>
+    <div class="about-panel">
+      <strong>About this Project</strong>
+      <p style="margin-top:8px;font-size:0.9rem;color:var(--text-sec);">This static website is a coursework submission for <strong>ES209 – Digital Electronics and Micro Processors</strong> at ICFAI University, Tripura. It covers 12 content sections exploring the integration of Artificial Intelligence with Microcontroller technology, including architecture, programming platforms, embedded AI (TinyML), and real-world use cases.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE 1: INTRODUCTION                      -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-intro">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 1</div><h1>Introduction to AI &amp; Microcontrollers</h1></div></div>
+  <div class="container page-body">
+
+    <h2 class="sec">1.1 What is a Microcontroller?</h2>
+    <div class="def-box"><strong>Definition</strong>A microcontroller (MCU) is a compact integrated circuit designed to govern a specific operation in an embedded system. It integrates a processor core (CPU), program memory (Flash/ROM), data memory (RAM), and programmable input/output peripherals — all on a single chip.</div>
+    <p class="body">Unlike a general-purpose microprocessor that requires external components, a microcontroller is a self-contained computing unit. It is optimised for control tasks: reading sensors, driving actuators, and communicating with peripherals.</p>
+    <figure class="content-figure compact">
+      <img src="images/1.png" alt="Example embedded system layout centered on a microcontroller with connected input and output modules.">
+      <figcaption>Microcontroller-centered embedded system example showing sensors, power, communication, and output devices.</figcaption>
+    </figure>
+
+    <div class="diagram">
+<span class="comment">┌─────────────────────────────────────────────────────┐</span>
+<span class="comment">│              MICROCONTROLLER (Single Chip)          │</span>
+<span class="comment">├──────────┬──────────┬──────────┬────────────────────┤</span>
+│  <span class="label">CPU</span>      │  <span class="label">Flash</span>   │  <span class="label">SRAM</span>   │  <span class="label">Peripherals</span>        │
+│  (Core)  │ (Program)│ (Data)  │  GPIO, UART, SPI   │
+│          │  Memory  │  Memory │  I²C, ADC, Timers  │
+<span class="comment">├──────────┴──────────┴──────────┴────────────────────┤</span>
+│              <span class="label">System Bus (Data / Address / Control)</span>    │
+<span class="comment">└─────────────────────────────────────────────────────┘</span>
+         <span class="arrow">↕ External Signals: Sensors, Actuators, Display</span></div>
+
+    <h2 class="sec">1.2 What is Artificial Intelligence?</h2>
+    <div class="def-box"><strong>Definition</strong>Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems. These processes include learning (acquiring information and rules), reasoning (using rules to reach conclusions), and self-correction.</div>
+    <p class="body">AI encompasses sub-fields including Machine Learning (ML), Deep Learning (DL), Natural Language Processing (NLP), Computer Vision, and Robotics.</p>
+
+    <h2 class="sec">1.3 Why Combine AI with Microcontrollers?</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>🔋 Low Power</h4><p>MCUs run on milliwatts — ideal for battery-powered AI devices in IoT.</p></div>
+      <div class="info-card"><h4>⚡ Real-time</h4><p>Local inference removes cloud latency for time-critical decisions.</p></div>
+      <div class="info-card"><h4>🔒 Privacy</h4><p>Data processed on-device never leaves the hardware.</p></div>
+      <div class="info-card"><h4>💰 Cost</h4><p>MCUs cost cents to a few dollars — scalable mass deployment.</p></div>
+      <div class="info-card"><h4>📡 Offline</h4><p>Works without internet — critical for remote/industrial use.</p></div>
+      <div class="info-card"><h4>📦 Small Form</h4><p>Fits inside wearables, sensors, implants, and robots.</p></div>
+    </div>
+    <figure class="content-figure">
+      <img src="images/2.png" alt="AI-enabled microcontroller applications across healthcare, smart factory, surveillance, drones, and autonomous vehicles.">
+      <figcaption>AI and microcontroller integration across real-world sectors such as healthcare, industrial IoT, drones, surveillance, and autonomous systems.</figcaption>
+    </figure>
+
+    <h2 class="sec">1.4 Key Terminology</h2>
+    <table class="content-table">
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td>MCU</td><td>Microcontroller Unit — integrated CPU + memory + peripherals on one chip</td></tr>
+      <tr><td>Embedded System</td><td>A computer system built into a larger device for dedicated control</td></tr>
+      <tr><td>TinyML</td><td>Machine learning models designed to run on microcontrollers (&lt;1MB RAM)</td></tr>
+      <tr><td>Edge AI</td><td>AI computation performed locally at the data source (edge device)</td></tr>
+      <tr><td>Firmware</td><td>Permanent software programmed into an MCU's read-only memory</td></tr>
+      <tr><td>GPIO</td><td>General Purpose Input/Output — digital pins for interfacing sensors/actuators</td></tr>
+      <tr><td>RTOS</td><td>Real-Time Operating System — manages MCU tasks with precise timing</td></tr>
+    </table>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE 2: HISTORY                           -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-history">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 2</div><h1>History &amp; Evolution of Microcontrollers</h1></div></div>
+  <div class="container page-body">
+
+    <h2 class="sec">2.1 From Transistors to MCUs</h2>
+    <p class="body">The journey from discrete transistors (1947) to modern AI-capable microcontrollers spans over seven decades of rapid miniaturisation and integration. Each era brought more capability in smaller, cheaper packages.</p>
+    <p class="body">The story is not only about faster chips. It is about how engineers gradually reduced system size, lowered cost, improved reliability, and moved more functionality onto a single device. First came the transistor, then the integrated circuit, then the microprocessor, and finally the microcontroller that combined CPU, memory, and peripherals on one chip.</p>
+
+    <div class="history-image-grid">
+      <figure class="content-figure">
+        <img src="images/transistor.png" loading="lazy" alt="Representative discrete transistor packages from early electronics history.">
+        <figcaption>Discrete transistors made electronic switching practical, compact, and reliable compared with vacuum tubes.</figcaption>
+      </figure>
+      <figure class="content-figure">
+        <img src="images/ic.png" loading="lazy" alt="Representative integrated circuit package used to show chip-level integration.">
+        <figcaption>Integrated circuits combined many electronic functions into one package and paved the way for programmable processors.</figcaption>
+      </figure>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item"><div class="year">1947</div><h4>Transistor Invented</h4><p>Bell Labs — replaced vacuum tubes, enabled miniaturisation of digital logic.</p></div>
+      <div class="timeline-item"><div class="year">1958</div><h4>Integrated Circuit (IC)</h4><p>Jack Kilby (Texas Instruments) — multiple transistors on a single silicon chip.</p></div>
+      <div class="timeline-item"><div class="year">1971</div><h4>Intel 4004 — First Microprocessor</h4><p>4-bit processor with 2,300 transistors at 10 µm process. Used in calculators.</p></div>
+      <div class="timeline-item"><div class="year">1974</div><h4>Intel 8080 — 8-bit Era</h4><p>General-purpose 8-bit CPU used in early personal computers.</p></div>
+      <div class="timeline-item"><div class="year">1976</div><h4>First Microcontroller: Intel 8048</h4><p>Integrated CPU, RAM, ROM, and I/O on a single chip. Used in keyboards.</p></div>
+      <div class="timeline-item"><div class="year">1980</div><h4>Intel 8051</h4><p>Became the industry standard 8-bit MCU — still widely used today in variants.</p></div>
+      <div class="timeline-item"><div class="year">1993</div><h4>PIC Microcontrollers (Microchip)</h4><p>RISC-based 8-bit MCUs with Harvard architecture. Popular for hobbyists and industry.</p></div>
+      <div class="timeline-item"><div class="year">1997</div><h4>ARM7 Architecture</h4><p>32-bit RISC cores became dominant in mobile and embedded markets.</p></div>
+      <div class="timeline-item"><div class="year">2005</div><h4>ARM Cortex-M Series</h4><p>Cortex-M0/M3/M4 — energy-efficient 32-bit cores for embedded systems. Still dominant.</p></div>
+      <div class="timeline-item"><div class="year">2010</div><h4>Arduino Platform (Open Source)</h4><p>Democratised MCU programming. ATmega328P-based boards with easy C++ IDE.</p></div>
+      <div class="timeline-item"><div class="year">2012</div><h4>Raspberry Pi</h4><p>Single-board computer enabling Linux + Python-based AI on edge devices.</p></div>
+      <div class="timeline-item"><div class="year">2019</div><h4>TinyML / Edge AI Emerges</h4><p>TensorFlow Lite Micro, Edge Impulse — ML inference on MCUs with &lt;256 KB RAM.</p></div>
+      <div class="timeline-item"><div class="year">2022–Present</div><h4>AI-Optimised MCUs</h4><p>Dedicated NPU/DSP cores on MCUs (e.g., STM32N6, Arduino Nano 33 BLE Sense) for real-time AI tasks.</p></div>
+    </div>
+
+    <div class="highlight">Core shift: electronics moved from many discrete parts on a board to one programmable control chip that now handles sensing, timing, communication, and even lightweight AI inference.</div>
+
+    <h2 class="sec">2.2 Era-by-Era Development</h2>
+    <p class="body">Each stage in this timeline solved a specific engineering problem. The early eras focused on miniaturisation and reliability, the middle eras focused on programmability and integration, and the modern era focuses on connectivity, energy efficiency, and intelligent local decision-making.</p>
+
+    <div class="history-era-grid">
+      <div class="info-card">
+        <h4>1940s-1950s: Transistor Era</h4>
+        <p><strong>What changed:</strong> Solid-state transistors replaced vacuum tubes and made switching circuits practical for compact electronics.</p>
+        <p><strong>Specific use cases:</strong> Telephone switching, laboratory instruments, control panels, military electronics.</p>
+        <p><strong>Pros:</strong> Lower power, better reliability, and smaller size than tube-based systems.</p>
+        <p><strong>Cons:</strong> Circuits still required many discrete parts and were difficult to scale.</p>
+      </div>
+      <div class="info-card">
+        <h4>Late 1950s-1960s: Integrated Circuit Era</h4>
+        <p><strong>What changed:</strong> Multiple transistors and supporting components moved onto one silicon chip.</p>
+        <p><strong>Specific use cases:</strong> Calculators, counters, communication gear, aerospace systems, industrial timing logic.</p>
+        <p><strong>Pros:</strong> Better density, lower manufacturing cost at scale, and improved board reliability.</p>
+        <p><strong>Cons:</strong> Functionality remained mostly fixed in hardware and not fully programmable.</p>
+      </div>
+      <div class="info-card">
+        <h4>1970s: Microprocessor Era</h4>
+        <p><strong>What changed:</strong> The CPU became a single chip, so one hardware platform could be reused for different software-driven tasks.</p>
+        <p><strong>Specific use cases:</strong> Calculators, terminals, early development kits, instrumentation, controller boards.</p>
+        <p><strong>Pros:</strong> Reprogrammability, reuse across products, and much greater design flexibility.</p>
+        <p><strong>Cons:</strong> External ROM, RAM, timers, and I/O chips were still required.</p>
+      </div>
+      <div class="info-card">
+        <h4>Late 1970s-1980s: First MCU Era</h4>
+        <p><strong>What changed:</strong> CPU, RAM, ROM, timers, and I/O were integrated into a single device, creating the practical microcontroller.</p>
+        <p><strong>Specific use cases:</strong> Keyboards, printers, microwave ovens, toys, dashboards, industrial panels.</p>
+        <p><strong>Pros:</strong> Lower cost, lower board complexity, and strong fit for dedicated real-time control.</p>
+        <p><strong>Cons:</strong> Small memory, low speed, and limited software abstraction.</p>
+      </div>
+      <div class="info-card">
+        <h4>1990s-2000s: Flash and 32-bit Growth</h4>
+        <p><strong>What changed:</strong> Flash programmability, better debugging tools, and 16-bit/32-bit cores improved development speed and capability.</p>
+        <p><strong>Specific use cases:</strong> Home appliances, automotive modules, telecom hardware, robotics, academic prototyping.</p>
+        <p><strong>Pros:</strong> Rich peripherals, easier firmware updates, stronger C-language ecosystem.</p>
+        <p><strong>Cons:</strong> Vendor ecosystems were fragmented and AI workloads were still mostly out of reach.</p>
+      </div>
+      <div class="info-card">
+        <h4>2010s-present: Connected and AI MCU Era</h4>
+        <p><strong>What changed:</strong> Wireless connectivity, DSP instructions, larger memory, and TinyML runtimes brought intelligence directly to the edge.</p>
+        <p><strong>Specific use cases:</strong> Wearables, smart agriculture, predictive maintenance, wake-word devices, smart meters.</p>
+        <p><strong>Pros:</strong> Low latency, privacy, offline operation, and energy-efficient inference.</p>
+        <p><strong>Cons:</strong> Tight memory limits, more complex optimisation, and stronger security requirements.</p>
+      </div>
+    </div>
+
+    <h2 class="sec">2.3 Milestone Processors and Platforms</h2>
+    <p class="body">These processors and boards represent the major turning points in embedded history. Together they show how embedded hardware evolved from basic programmable logic into connected, intelligent edge systems.</p>
+
+    <div class="milestone-grid">
+      <article class="milestone-card">
+        <img src="images/intel 4004.png" loading="lazy" alt="Intel 4004 processor package from the first commercial microprocessor generation.">
+        <div class="milestone-body">
+          <span class="milestone-tag">1971 / 4-bit microprocessor</span>
+          <h3>Intel 4004</h3>
+          <p>The Intel 4004 is widely recognised as the first commercial microprocessor. It proved that a programmable CPU could live on one chip.</p>
+          <p><strong>Specific use cases:</strong> Calculators, compact control logic, dedicated programmable electronics.</p>
+          <p><strong>Pros:</strong> Reusable processor architecture and software-driven control.</p>
+          <p><strong>Cons:</strong> Very limited performance and strong dependence on external support chips.</p>
+        </div>
+      </article>
+
+      <article class="milestone-card">
+        <img src="images/intel 8080.png" loading="lazy" alt="Representative mid-1970s 8-bit processor package from the early 8-bit CPU generation.">
+        <div class="milestone-body">
+          <span class="milestone-tag">Mid-1970s / 8-bit CPU generation</span>
+          <h3>8-bit Processor Generation</h3>
+          <p>The 8080-era class of 8-bit processors made general-purpose software control more affordable and influenced early embedded board design.</p>
+          <p><strong>Specific use cases:</strong> Early computers, terminals, trainers, measurement systems, controller boards.</p>
+          <p><strong>Pros:</strong> Better performance and address space than 4-bit chips.</p>
+          <p><strong>Cons:</strong> Still required external memory and I/O, so total system size stayed large.</p>
+        </div>
+      </article>
+
+      <article class="milestone-card">
+        <img src="images/intel mcs48.png" loading="lazy" alt="Intel MCS-48 family device representing one of the earliest mainstream microcontrollers.">
+        <div class="milestone-body">
+          <span class="milestone-tag">1976 / early mainstream MCU</span>
+          <h3>Intel MCS-48 / 8048</h3>
+          <p>The MCS-48 family showed the transition from microprocessor to microcontroller by integrating CPU, memory, and I/O into one control chip.</p>
+          <p><strong>Specific use cases:</strong> Keyboards, printers, simple appliances, vending equipment, embedded control panels.</p>
+          <p><strong>Pros:</strong> Lower cost, lower board complexity, and easier product integration.</p>
+          <p><strong>Cons:</strong> Small memory and limited expansion compared with later families.</p>
+        </div>
+      </article>
+
+      <article class="milestone-card">
+        <img src="images/intel 8051.png" loading="lazy" alt="Intel 8051 microcontroller family device used as a classic industrial MCU example.">
+        <div class="milestone-body">
+          <span class="milestone-tag">1980 / classic 8-bit MCU</span>
+          <h3>Intel 8051</h3>
+          <p>The 8051 became one of the most influential microcontroller families in education and industry because it balanced timers, serial I/O, and deterministic control.</p>
+          <p><strong>Specific use cases:</strong> Serial interfaces, display control, industrial trainers, instrumentation, lab projects.</p>
+          <p><strong>Pros:</strong> Mature ecosystem, predictable behaviour, and many compatible derivatives.</p>
+          <p><strong>Cons:</strong> Limited RAM and modest fit for modern networking or AI workloads.</p>
+        </div>
+      </article>
+
+      <article class="milestone-card">
+        <img src="images/pic micronoterller.png" loading="lazy" alt="PIC microcontroller package representing low-cost flash-programmable MCU families.">
+        <div class="milestone-body">
+          <span class="milestone-tag">1990s / PIC family</span>
+          <h3>PIC Microcontrollers</h3>
+          <p>PIC devices became popular because they were inexpensive, flash-programmable, and practical for cost-sensitive embedded products.</p>
+          <p><strong>Specific use cases:</strong> Relay control, digital measurement, appliances, industrial sensing, student projects.</p>
+          <p><strong>Pros:</strong> Low cost, broad availability, and simple tooling for small embedded work.</p>
+          <p><strong>Cons:</strong> Architecture differences across the family and limited headroom for heavy computation.</p>
+        </div>
+      </article>
+
+      <article class="milestone-card">
+        <img src="images/raspberry pi.png" loading="lazy" alt="Raspberry Pi single-board computer used as a turning point for low-cost edge computing.">
+        <div class="milestone-body">
+          <span class="milestone-tag">2012 / edge computing platform</span>
+          <h3>Raspberry Pi</h3>
+          <p>Raspberry Pi is not a microcontroller, but it changed embedded education and edge experimentation by making Linux, networking, and camera workflows inexpensive.</p>
+          <p><strong>Specific use cases:</strong> IoT gateways, robotics, camera projects, data logging, AI prototyping.</p>
+          <p><strong>Pros:</strong> Rich software support, Linux flexibility, and easy access to higher-level tools.</p>
+          <p><strong>Cons:</strong> Higher power draw, slower boot, and less deterministic real-time control than MCUs.</p>
+        </div>
+      </article>
+
+      <article class="milestone-card">
+        <img src="images/ai-optimised mcu.png" loading="lazy" alt="Modern AI-optimised microcontroller board representing edge inference hardware.">
+        <div class="milestone-body">
+          <span class="milestone-tag">2022-present / AI-capable MCU</span>
+          <h3>AI-optimised Microcontrollers</h3>
+          <p>Modern AI-capable MCUs extend the classic controller model by adding DSP or NPU-like acceleration for on-device inference.</p>
+          <p><strong>Specific use cases:</strong> Wake-word detection, gesture recognition, anomaly detection, smart agriculture, health wearables.</p>
+          <p><strong>Pros:</strong> Low-latency inference, privacy, offline operation, and battery-friendly deployment.</p>
+          <p><strong>Cons:</strong> Tight model-size limits and a more complex optimisation pipeline.</p>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="sec">2.4 Evolution of AI in Computing</h2>
+    <p class="body">AI did not begin on small embedded devices. Early AI research depended on large computers because the required storage and computation were far beyond the limits of embedded hardware. AI became relevant to microcontrollers only after model compression, efficient runtimes, DSP support, and quantised inference matured.</p>
+    <table class="content-table">
+      <tr><th>Era</th><th>AI Paradigm</th><th>MCU Relevance</th></tr>
+      <tr><td>1950s–70s</td><td>Symbolic AI, Rule-based expert systems</td><td>No MCU involvement</td></tr>
+      <tr><td>1980s–90s</td><td>Neural networks (perceptrons)</td><td>MCUs used in control only</td></tr>
+      <tr><td>2000s</td><td>Machine Learning, SVMs</td><td>Embedded DSP for signal processing</td></tr>
+      <tr><td>2010s</td><td>Deep Learning, CNNs, RNNs</td><td>GPU-based; too heavy for MCUs</td></tr>
+      <tr><td>2019+</td><td>TinyML, Edge AI, Quantised models</td><td>ML directly ON MCUs</td></tr>
+    </table>
+
+    <table class="content-table">
+      <tr><th>AI Stage</th><th>Specific use cases</th><th>Pros</th><th>Cons</th></tr>
+      <tr><td>Centralised AI</td><td>Research systems, expert systems, enterprise analytics</td><td>Large compute budgets and room for complex algorithms</td><td>Expensive, centralised, and not suitable for edge autonomy</td></tr>
+      <tr><td>Cloud AI</td><td>Speech recognition, large-scale vision, recommendation systems</td><td>Powerful models and easier remote updates</td><td>Latency, privacy concerns, and internet dependence</td></tr>
+      <tr><td>Edge AI on SBCs</td><td>Smart cameras, local gateways, robotics vision</td><td>Local processing with flexible software stacks</td><td>Higher power and cost than microcontrollers</td></tr>
+      <tr><td>TinyML on MCUs</td><td>Keyword spotting, anomaly detection, IMU gestures, wearable analytics</td><td>Offline operation, low power, fast response, stronger privacy</td><td>Small models only and heavier optimisation trade-offs</td></tr>
+    </table>
+
+    <h2 class="sec">2.5 Why Modern AI Microcontrollers Matter</h2>
+    <div class="history-image-grid">
+      <figure class="content-figure">
+        <img src="images/raspberry pi.png" loading="lazy" alt="Raspberry Pi board showing the move toward affordable edge computing platforms.">
+        <figcaption>Low-cost edge computing platforms helped developers move sensing, processing, and networking closer to the real environment.</figcaption>
+      </figure>
+      <figure class="content-figure">
+        <img src="images/ai-optimised mcu.png" loading="lazy" alt="AI-optimised microcontroller hardware for edge inference.">
+        <figcaption>AI-optimised MCUs now bring that edge intelligence down to the sensor node itself with much lower power use.</figcaption>
+      </figure>
+    </div>
+
+    <p class="body">Modern AI microcontrollers are important because they combine classical embedded control with local decision-making. A device can now read a sensor, classify the signal, and trigger an action in milliseconds without sending raw data to the cloud.</p>
+
+    <table class="content-table">
+      <tr><th>Domain</th><th>Specific use cases</th><th>Main advantage</th><th>Main limitation</th></tr>
+      <tr><td>Smart home</td><td>Wake-word detection, occupancy sensing, appliance automation</td><td>Fast offline response and privacy</td><td>Limited vocabulary and model size</td></tr>
+      <tr><td>Healthcare wearables</td><td>ECG pattern detection, fall detection, activity recognition</td><td>Always-on monitoring at low power</td><td>Clinical-grade accuracy is harder to guarantee</td></tr>
+      <tr><td>Industry</td><td>Vibration anomaly detection, predictive maintenance, motor monitoring</td><td>Local alerts without cloud delay</td><td>Model maintenance and updates add complexity</td></tr>
+      <tr><td>Agriculture</td><td>Soil analysis nodes, irrigation support, pest sound detection</td><td>Works in remote areas with weak connectivity</td><td>Environmental noise can reduce inference quality</td></tr>
+      <tr><td>Consumer devices</td><td>Gesture control, context-aware toys, smart sensors</td><td>Compact and cost-effective intelligence</td><td>Hardware resources remain tightly constrained</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE 3: TYPES                             -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-types">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 3</div><h1>Types of Microcontrollers</h1></div></div>
+  <div class="container page-body">
+
+    <h2 class="sec">3.1 Classification by Bit-Width</h2>
+    <p class="body">Microcontrollers are commonly grouped by data width because bit-width directly affects arithmetic capability, address range, memory handling, and the complexity of tasks the controller can manage efficiently. In practice, engineers do not pick a controller just because it is 8-bit or 32-bit; they pick it based on the workload, cost target, power budget, and software stack needed by the product.</p>
+    <table class="content-table">
+      <tr><th>Type</th><th>Data Bus</th><th>Examples</th><th>Use Cases</th></tr>
+      <tr><td><strong>8-bit MCU</strong></td><td>8-bit</td><td>Intel 8051, PIC16F, ATmega328P</td><td>Simple control: LED, relay, sensor reading</td></tr>
+      <tr><td><strong>16-bit MCU</strong></td><td>16-bit</td><td>MSP430, PIC24, TI C2000</td><td>Power electronics, motor control, metering</td></tr>
+      <tr><td><strong>32-bit MCU</strong></td><td>32-bit</td><td>STM32 (Cortex-M), ESP32, nRF52</td><td>IoT, BLE, image processing, TinyML</td></tr>
+    </table>
+
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">8-bit Controllers</span>
+        <h4>Best for simple dedicated control</h4>
+        <p>8-bit MCUs are ideal when the firmware is small, timing is predictable, and the product mainly reads sensors or drives outputs.</p>
+        <div class="type-chip-row">
+          <span class="type-chip">Low cost</span>
+          <span class="type-chip">Low power</span>
+          <span class="type-chip">Easy for basics</span>
+        </div>
+        <p><strong>Specific use cases:</strong> LED control, relay switching, keypad systems, digital thermometers, simple home appliances.</p>
+        <p><strong>Pros:</strong> Cheap, reliable, easy to deploy in mass-volume products.</p>
+        <p><strong>Cons:</strong> Limited RAM, weak maths performance, not suitable for modern connectivity-heavy AI workloads.</p>
+      </article>
+
+      <article class="type-card">
+        <span class="type-kicker">16-bit Controllers</span>
+        <h4>Balanced middle ground</h4>
+        <p>16-bit MCUs sit between classic low-cost control and higher-end 32-bit platforms. They are useful where precision and timing matter more than networking.</p>
+        <div class="type-chip-row">
+          <span class="type-chip">Better precision</span>
+          <span class="type-chip">Efficient control</span>
+          <span class="type-chip">Industrial fit</span>
+        </div>
+        <p><strong>Specific use cases:</strong> Motor drives, metering, inverter control, battery management, low-power instrumentation.</p>
+        <p><strong>Pros:</strong> Better arithmetic efficiency and control performance than 8-bit designs.</p>
+        <p><strong>Cons:</strong> Smaller ecosystem than 32-bit ARM platforms and less headroom for advanced stacks.</p>
+      </article>
+
+      <article class="type-card">
+        <span class="type-kicker">32-bit Controllers</span>
+        <h4>Modern standard for connected systems</h4>
+        <p>32-bit MCUs dominate current embedded design because they combine performance, rich peripherals, wireless support, larger memory, and better software tooling.</p>
+        <div class="type-chip-row">
+          <span class="type-chip">High performance</span>
+          <span class="type-chip">RTOS friendly</span>
+          <span class="type-chip">TinyML ready</span>
+        </div>
+        <p><strong>Specific use cases:</strong> IoT nodes, BLE devices, industrial gateways, vision-assisted sensors, edge AI prototypes.</p>
+        <p><strong>Pros:</strong> Rich ecosystem, modern compiler support, better scalability, easier integration with AI and communication stacks.</p>
+        <p><strong>Cons:</strong> Higher complexity, larger software footprint, and potentially higher power or cost if over-selected.</p>
+      </article>
+    </div>
+
+    <div class="highlight">Selection rule: choose the smallest MCU that can comfortably handle your sensing, communication, memory, and future update needs. Overpowered hardware wastes cost and power; underpowered hardware creates firmware limits later.</div>
+
+    <h2 class="sec">3.2 Classification by Memory Architecture</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>Von Neumann Architecture</h4><p>Single shared memory bus for both program and data. Simpler design. Used in: ARM Cortex-M, 8086.</p></div>
+      <div class="info-card"><h4>Harvard Architecture</h4><p>Separate buses for program (Flash) and data (SRAM). Faster execution. Used in: PIC, AVR, 8051.</p></div>
+      <div class="info-card"><h4>Modified Harvard</h4><p>Separate caches but can transfer code to data space. Used in modern ARM Cortex-M for best of both.</p></div>
+    </div>
+
+    <table class="content-table">
+      <tr><th>Architecture</th><th>Main idea</th><th>Why engineers choose it</th><th>Main trade-off</th></tr>
+      <tr><td>Von Neumann</td><td>Program and data share the same memory path</td><td>Simpler design and easier unified memory model</td><td>Instruction fetch and data access can compete for the same bus</td></tr>
+      <tr><td>Harvard</td><td>Program and data use separate buses or spaces</td><td>Higher throughput and better efficiency in small control chips</td><td>Memory handling can be less flexible for software designers</td></tr>
+      <tr><td>Modified Harvard</td><td>Mostly separate paths with practical cross-access features</td><td>Good mix of speed, flexibility, and modern toolchain support</td><td>Internal design is more complex than the basic models</td></tr>
+    </table>
+
+    <p class="body">For embedded developers, architecture choice affects how fast instructions can be fetched, how easy it is to move data, and how efficiently the controller handles repeated real-time operations. This is one reason why simple 8-bit controllers, DSP-focused MCUs, and modern Cortex-M devices feel different in practice even when they perform similar tasks.</p>
+
+    <h2 class="sec">3.3 Popular MCU Families</h2>
+    <p class="body">A microcontroller family is more than a chip name. It represents a design philosophy, software ecosystem, peripheral set, and target market. Some families are built for teaching and quick prototyping, some for industrial determinism, and others for connected edge AI products.</p>
+
+    <div class="type-family-grid">
+      <article class="type-card">
+        <span class="type-kicker">Classic 8-bit</span>
+        <h4>8051 Family</h4>
+        <p>The 8051 family remains important because it teaches core embedded ideas clearly and still appears in many low-cost industrial and educational systems.</p>
+        <div class="type-chip-row">
+          <span class="type-chip">Timers</span>
+          <span class="type-chip">UART</span>
+          <span class="type-chip">Deterministic control</span>
+        </div>
+        <p><strong>Specific use cases:</strong> Serial communication labs, display control boards, instrumentation trainers, simple automation.</p>
+        <p><strong>Strengths:</strong> Mature ecosystem, easy to understand, many compatible variants.</p>
+        <p><strong>Weaknesses:</strong> Small memory and weak fit for heavy modern communication or AI stacks.</p>
+      </article>
+
+      <article class="type-card">
+        <span class="type-kicker">Budget Friendly</span>
+        <h4>PIC Family</h4>
+        <p>PIC microcontrollers became popular in cost-sensitive embedded products because they offer broad device variety and practical peripherals for basic control.</p>
+        <div class="type-chip-row">
+          <span class="type-chip">Low cost</span>
+          <span class="type-chip">Flash programmable</span>
+          <span class="type-chip">Industrial utility</span>
+        </div>
+        <p><strong>Specific use cases:</strong> Appliance control, relay boards, metering, sensor interfaces, student mini-projects.</p>
+        <p><strong>Strengths:</strong> Cheap, widely available, good for straightforward dedicated designs.</p>
+        <p><strong>Weaknesses:</strong> Architecture varies across families, which can slow portability.</p>
+      </article>
+
+      <article class="type-card">
+        <span class="type-kicker">Beginner to Maker</span>
+        <h4>AVR / Arduino Ecosystem</h4>
+        <p>AVR microcontrollers became globally popular because Arduino made them easy to program, easy to wire, and easy to test in real projects.</p>
+        <div class="type-chip-row">
+          <span class="type-chip">Fast prototyping</span>
+          <span class="type-chip">Huge community</span>
+          <span class="type-chip">Education friendly</span>
+        </div>
+        <p><strong>Specific use cases:</strong> Prototypes, sensor projects, robotics basics, classroom labs, hobby automation.</p>
+        <p><strong>Strengths:</strong> Massive learning resources and quick hardware bring-up.</p>
+        <p><strong>Weaknesses:</strong> Limited RAM and performance on classic boards such as the Uno.</p>
+      </article>
+
+      <article class="type-card">
+        <span class="type-kicker">Mainstream 32-bit</span>
+        <h4>ARM Cortex-M Family</h4>
+        <p>Cortex-M is the modern embedded default because it scales from tiny low-power devices to DSP-capable and security-focused controllers.</p>
+        <div class="type-chip-row">
+          <span class="type-chip">RTOS ready</span>
+          <span class="type-chip">DSP support</span>
+          <span class="type-chip">Industrial scale</span>
+        </div>
+        <p><strong>Specific use cases:</strong> IoT nodes, motor control, secure devices, industrial automation, medical devices.</p>
+        <p><strong>Strengths:</strong> Strong tools, broad vendor support, large memory options, excellent scalability.</p>
+        <p><strong>Weaknesses:</strong> More setup complexity than beginner-level boards.</p>
+      </article>
+
+      <article class="type-card">
+        <span class="type-kicker">Connected Controllers</span>
+        <h4>ESP8266 / ESP32 Family</h4>
+        <p>Espressif controllers are preferred when Wi-Fi, Bluetooth, and modern connectivity must be built into the MCU instead of added separately.</p>
+        <div class="type-chip-row">
+          <span class="type-chip">Wi-Fi</span>
+          <span class="type-chip">Bluetooth</span>
+          <span class="type-chip">Edge AI capable</span>
+        </div>
+        <p><strong>Specific use cases:</strong> Smart home nodes, wireless sensors, cloud-connected devices, speech and TinyML demos.</p>
+        <p><strong>Strengths:</strong> Strong connectivity, good performance, solid fit for IoT prototypes and products.</p>
+        <p><strong>Weaknesses:</strong> Power management and firmware complexity need more care than basic 8-bit platforms.</p>
+      </article>
+    </div>
+
+    <div class="type-link-row">
+      <a href="#" class="type-link nav-card" data-page="architecture">Open Architecture Deep-Dive</a>
+      <a href="#" class="type-link nav-card" data-page="ai-embedded">Open AI in Embedded</a>
+      <a href="#" class="type-link nav-card" data-page="arduino">Open Arduino / Raspberry Pi</a>
+      <a href="#" class="type-link nav-card" data-page="applications">Open Real-world Applications</a>
+    </div>
+
+    <div class="diagram">
+<span class="comment">╔══════════════════ MCU FAMILY TREE ══════════════════╗</span>
+│                                                     │
+│  <span class="label">INTEL 8051 Family</span>                                  │
+│    ├─ AT89S52 (Atmel)                               │
+│    └─ STC89C52 (STC Micro)                          │
+│                                                     │
+│  <span class="label">AVR Family (Microchip/Atmel)</span>                       │
+│    ├─ ATmega328P  ← Arduino Uno                     │
+│    ├─ ATmega2560  ← Arduino Mega                    │
+│    └─ ATtiny85                                      │
+│                                                     │
+│  <span class="label">ARM Cortex-M Family</span>                               │
+│    ├─ Cortex-M0  (STM32F0, LPC1114)                 │
+│    ├─ Cortex-M3  (STM32F1)                          │
+│    ├─ Cortex-M4  (STM32F4, nRF52)  ← DSP capable   │
+│    └─ Cortex-M33 (STM32L5)         ← TrustZone      │
+│                                                     │
+│  <span class="label">Xtensa/RISC-V Family (Espressif)</span>                 │
+│    ├─ ESP8266  (Wi-Fi)                              │
+│    └─ ESP32    (Wi-Fi + BT + Dual Core + AI)        │
+│                                                     │
+│  <span class="label">PIC Family (Microchip)</span>                           │
+│    ├─ PIC16F877A                                    │
+│    └─ PIC32MZ (32-bit, MIPS)                        │
+<span class="comment">╚═════════════════════════════════════════════════════╝</span></div>
+
+    <h2 class="sec">3.4 Comparison Table</h2>
+    <p class="body">This comparison shows why different MCU families fit different design goals. Memory size, core type, and clock rate matter, but the real decision usually depends on communication needs, software complexity, and whether the system must support analytics or AI.</p>
+    <table class="content-table">
+      <tr><th>MCU</th><th>Core</th><th>Flash</th><th>RAM</th><th>Clock</th><th>AI Capable</th></tr>
+      <tr><td>ATmega328P</td><td>AVR 8-bit</td><td>32 KB</td><td>2 KB</td><td>16 MHz</td><td>❌ No</td></tr>
+      <tr><td>STM32F401</td><td>Cortex-M4</td><td>512 KB</td><td>96 KB</td><td>84 MHz</td><td>⚠️ Limited</td></tr>
+      <tr><td>ESP32</td><td>Xtensa LX6</td><td>4 MB</td><td>520 KB</td><td>240 MHz</td><td>✅ TinyML</td></tr>
+      <tr><td>nRF52840</td><td>Cortex-M4F</td><td>1 MB</td><td>256 KB</td><td>64 MHz</td><td>✅ TinyML</td></tr>
+      <tr><td>STM32H7</td><td>Cortex-M7</td><td>2 MB</td><td>1 MB</td><td>480 MHz</td><td>✅ CNN inference</td></tr>
+    </table>
+    <h2 class="sec">3.5 Which MCU Should You Choose?</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">For beginners</span>
+        <h4>Choose AVR / Arduino Uno</h4>
+        <p><strong>Why:</strong> It offers the easiest starting point for programming, wiring, and debugging.</p>
+        <p><strong>Best fit:</strong> Basic sensors, LEDs, motors, displays, and classroom lab work.</p>
+        <p><strong>Avoid when:</strong> The project needs Wi-Fi, BLE, large RAM, or TinyML.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">For industrial basics</span>
+        <h4>Choose PIC, 8051, or selected 16-bit MCUs</h4>
+        <p><strong>Why:</strong> These devices are practical for deterministic, fixed-function control tasks.</p>
+        <p><strong>Best fit:</strong> Metering, relay logic, machine panels, instrumentation, control loops.</p>
+        <p><strong>Avoid when:</strong> The firmware will grow into a connected or feature-rich platform.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">For IoT and wireless</span>
+        <h4>Choose ESP32 or Cortex-M with radio support</h4>
+        <p><strong>Why:</strong> They manage communication stacks, multitasking, and larger applications more effectively.</p>
+        <p><strong>Best fit:</strong> Smart home nodes, BLE products, cloud-connected sensors, portable gateways.</p>
+        <p><strong>Avoid when:</strong> Only a tiny low-cost fixed controller is needed.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">For TinyML</span>
+        <h4>Choose Cortex-M4/M7, nRF52, ESP32, or AI-optimised MCUs</h4>
+        <p><strong>Why:</strong> They provide enough RAM, DSP support, and software ecosystem support for quantised inference.</p>
+        <p><strong>Best fit:</strong> Wake-word detection, anomaly detection, gestures, and wearable analytics.</p>
+        <p><strong>Avoid when:</strong> Budget and power are critical but on-device inference is unnecessary.</p>
+      </article>
+    </div>
+
+    <table class="content-table">
+      <tr><th>Project goal</th><th>Recommended type</th><th>Main reason</th></tr>
+      <tr><td>Learn MCU basics</td><td>AVR / Arduino Uno</td><td>Fast learning curve and huge tutorial support</td></tr>
+      <tr><td>Build a low-cost dedicated controller</td><td>8051 or PIC</td><td>Simple, reliable control hardware with lower cost</td></tr>
+      <tr><td>Create a modern IoT sensor node</td><td>ESP32 or wireless Cortex-M</td><td>Better connectivity and firmware scalability</td></tr>
+      <tr><td>Run TinyML on-device</td><td>nRF52, ESP32, STM32 Cortex-M4/M7</td><td>Enough RAM and compute for quantised models</td></tr>
+      <tr><td>Need high-performance control</td><td>STM32H7, TI C2000, advanced Cortex-M</td><td>More performance, timing features, and numeric capability</td></tr>
+    </table>
+
+    <div class="type-jump-grid">
+      <a href="#" class="card nav-card type-jump-card" data-page="architecture">
+        <h4>Need internal hardware detail?</h4>
+        <p>Open the Architecture chapter for CPU, buses, GPIO, memory, and execution-cycle detail.</p>
+      </a>
+      <a href="#" class="card nav-card type-jump-card" data-page="ai-embedded">
+        <h4>Need AI-capable MCU detail?</h4>
+        <p>Open AI in Embedded to see TinyML tools, quantisation, and inference-focused microcontrollers.</p>
+      </a>
+      <a href="#" class="card nav-card type-jump-card" data-page="arduino">
+        <h4>Need board-level examples?</h4>
+        <p>Open Arduino and Raspberry Pi for practical boards, specs, and beginner-to-advanced comparisons.</p>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE 4: AI IN EMBEDDED                    -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-ai-embedded">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 4</div><h1>AI in Embedded Systems</h1></div></div>
+  <div class="container page-body">
+
+    <h2 class="sec">4.1 TinyML — Machine Learning on Microcontrollers</h2>
+    <div class="def-box"><strong>Definition</strong>TinyML is the field of machine learning technologies and applications — including hardware, algorithms, and software — capable of performing on-device sensor data analytics at extremely low power, targeting mW range and below, enabling various always-on use-cases and targeting battery-operated devices.</div>
+
+    <p class="body">TinyML closes the gap between cloud AI and constrained embedded devices. Models are quantised (reduced from 32-bit float to 8-bit integers), pruned, and compressed to fit within kilobytes of Flash and SRAM.</p>
+
+    <div class="diagram">
+<span class="comment">┌──────────────────────────────────────────────────────────┐</span>
+<span class="comment">│              TINYML PIPELINE                             │</span>
+<span class="comment">└──────────────────────────────────────────────────────────┘</span>
+                                                          
+  <span class="label">Training Phase</span> (Cloud / PC)                            
+  <span class="arrow">───────────────────────────────────────────────────→</span>
+  [Raw Data]→[Pre-process]→[Train Model (TF/PyTorch)]    
+                            ↓                            
+                    [Quantise to INT8]                   
+                            ↓                            
+                    [Convert: TFLite Micro]              
+                            ↓                            
+  <span class="label">Deployment Phase</span> (MCU)                               
+  <span class="arrow">───────────────────────────────────────────────────→</span>
+  [Flash .tflite to MCU]→[Sensor Input]→[Inference]     
+                                          ↓              
+                                   [Output / Action]     </div>
+
+    <h2 class="sec">4.2 Key Frameworks &amp; Tools</h2>
+    <table class="content-table">
+      <tr><th>Framework</th><th>Developer</th><th>Target MCU</th><th>Description</th></tr>
+      <tr><td>TensorFlow Lite Micro</td><td>Google</td><td>Cortex-M, ESP32</td><td>Minimal runtime for ML inference on MCUs</td></tr>
+      <tr><td>Edge Impulse</td><td>Edge Impulse Inc.</td><td>Arduino, nRF, ST</td><td>End-to-end TinyML platform with cloud training</td></tr>
+      <tr><td>CMSIS-NN</td><td>ARM</td><td>Cortex-M series</td><td>Optimised neural network kernels for ARM MCUs</td></tr>
+      <tr><td>STM32Cube.AI</td><td>STMicroelectronics</td><td>STM32 family</td><td>Convert Keras/ONNX models to STM32 C code</td></tr>
+      <tr><td>EloquentTinyML</td><td>Open Source</td><td>Arduino ESP32</td><td>Easy TinyML for Arduino sketches</td></tr>
+    </table>
+
+    <h2 class="sec">4.3 Types of AI Tasks on MCUs</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>🔊 Keyword Spotting</h4><p>Detect "wake words" like "Hey Alexa" using audio samples. Runs on Cortex-M4 in &lt;50KB RAM.</p></div>
+      <div class="info-card"><h4>📷 Image Classification</h4><p>Classify objects from camera frames. Tiny CNNs (MobileNetV1) compressed to &lt;500 KB.</p></div>
+      <div class="info-card"><h4>📈 Anomaly Detection</h4><p>Detect sensor anomalies in industrial machinery — vibration, temperature spikes.</p></div>
+      <div class="info-card"><h4>🫀 Health Monitoring</h4><p>ECG / PPG signal classification for arrhythmia detection on wearable MCUs.</p></div>
+      <div class="info-card"><h4>🌡️ Predictive Sensing</h4><p>Predict equipment failure from multi-sensor time-series data.</p></div>
+      <div class="info-card"><h4>✋ Gesture Recognition</h4><p>IMU/accelerometer data classified into gestures for HCI applications.</p></div>
+    </div>
+
+    <h2 class="sec">4.4 Quantisation Explained</h2>
+    <div class="def-box"><strong>What is Quantisation?</strong>Quantisation reduces the numerical precision of model weights and activations from 32-bit floating point (FP32) to 8-bit integers (INT8). This reduces model size by ~4× and inference time by 2–4× with minimal accuracy loss.</div>
+    <div class="highlight">📌 Example: A MobileNet model that is 14 MB in FP32 becomes ~3.5 MB in INT8 - suitable for STM32H7 with 2 MB Flash + external memory.</div>
+
+    <h2 class="sec">4.5 End-to-End TinyML Workflow</h2>
+    <p class="body">Embedded AI projects succeed only when the model lifecycle is planned around hardware limits from the beginning. In many student projects, the model is trained first and the device is selected later. In practice, the reverse approach is safer: first estimate latency, memory, sensor rate, power budget, and update method, then train a model that fits those constraints.</p>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">Step 1</span>
+        <h4>Data Collection and Labelling</h4>
+        <p>Sensor quality determines model quality. Data must be collected from the real operating environment, not only from clean lab conditions.</p>
+        <p><strong>Typical inputs:</strong> audio windows, IMU streams, ECG traces, vibration packets, temperature logs.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Step 2</span>
+        <h4>Training and Validation</h4>
+        <p>Models are trained offline on a PC or cloud platform, then validated against unseen test data to check generalisation.</p>
+        <p><strong>Goal:</strong> balance accuracy with model size and inference speed before deployment.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Step 3</span>
+        <h4>Compression and Conversion</h4>
+        <p>The trained model is quantised, pruned, or simplified so it can fit in Flash and execute within available SRAM.</p>
+        <p><strong>Typical output:</strong> INT8 model for TensorFlow Lite Micro, CMSIS-NN, or vendor AI toolchains.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Step 4</span>
+        <h4>Deployment and Monitoring</h4>
+        <p>The model is flashed to the device, connected to a real sensor pipeline, and monitored for latency, false triggers, and power draw.</p>
+        <p><strong>Final check:</strong> the whole system matters, not only model accuracy in a notebook.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">4.6 Engineering Constraints and Trade-offs</h2>
+    <table class="content-table">
+      <tr><th>Constraint</th><th>Why it matters</th><th>Common workaround</th><th>Main risk</th></tr>
+      <tr><td>Flash size</td><td>Model weights and inference runtime must fit in non-volatile memory</td><td>INT8 quantisation, smaller architecture, external storage</td><td>Model becomes too small and loses accuracy</td></tr>
+      <tr><td>SRAM size</td><td>Activations, input buffers, stack, and temporary tensors must fit at runtime</td><td>Shorter input window, arena optimisation, simpler layers</td><td>Runtime crash or unstable inference</td></tr>
+      <tr><td>Latency</td><td>Real-time tasks such as wake words or motor safety need immediate response</td><td>DSP kernels, smaller networks, lower sampling rate</td><td>Decision arrives too late for control use</td></tr>
+      <tr><td>Power budget</td><td>Battery devices cannot run high-frequency inference all the time</td><td>Duty-cycled sensing, event-triggered inference, sleep modes</td><td>Battery drains too fast in real deployment</td></tr>
+      <tr><td>Accuracy</td><td>Compressed models can behave well in testing but fail in noisy conditions</td><td>Data augmentation, quantisation-aware training, better features</td><td>False alarms or missed detections</td></tr>
+      <tr><td>Maintainability</td><td>AI firmware must still support updates, logging, and rollback strategies</td><td>OTA design, modular firmware, telemetry summaries</td><td>Hard-to-debug field failures</td></tr>
+    </table>
+
+    <h2 class="sec">4.7 Optimisation Strategies for MCU AI</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>Quantisation-aware training</h4><p>Train the model while simulating low-precision math so post-deployment accuracy remains stable after INT8 conversion.</p></div>
+      <div class="info-card"><h4>Feature engineering at the sensor edge</h4><p>Well-designed windows, filtering, FFT bins, or statistical features can reduce model size while preserving useful signal information.</p></div>
+      <div class="info-card"><h4>Hardware-optimised kernels</h4><p>Libraries such as CMSIS-NN and vendor DSP stacks use efficient fixed-point operations tailored to ARM or similar MCU cores.</p></div>
+      <div class="info-card"><h4>Duty-cycled inference</h4><p>Instead of running the model continuously, the MCU wakes only on threshold events, reducing average power consumption.</p></div>
+      <div class="info-card"><h4>Pipeline partitioning</h4><p>Light filtering and thresholding can run continuously, while the heavier model runs only on candidate segments.</p></div>
+      <div class="info-card"><h4>Model architecture simplification</h4><p>Depthwise separable CNNs, tiny dense networks, and shallow classifiers are often more practical than large general models.</p></div>
+    </div>
+
+    <h2 class="sec">4.8 Security and Reliability in Embedded AI</h2>
+    <table class="content-table">
+      <tr><th>Concern</th><th>Why it matters on embedded devices</th><th>Practical control</th></tr>
+      <tr><td>Model theft</td><td>The deployed model may contain intellectual property or sensitive behaviour</td><td>Secure boot, encrypted storage, protected firmware update flow</td></tr>
+      <tr><td>Adversarial or noisy input</td><td>Real sensors face unpredictable environments, interference, and spoofing attempts</td><td>Input validation, confidence thresholds, fallback rules, sensor redundancy</td></tr>
+      <tr><td>Firmware corruption</td><td>A failed update can break both control logic and AI inference</td><td>Dual-bank OTA, rollback support, watchdog reset, signed updates</td></tr>
+      <tr><td>Unsafe output action</td><td>Wrong inference can trigger an unsafe physical behaviour</td><td>Human override, safety state machine, bounded actuation rules</td></tr>
+      <tr><td>Field drift</td><td>Real deployment data changes over time and the original model may degrade</td><td>Telemetry review, scheduled retraining, threshold recalibration</td></tr>
+    </table>
+
+    <div class="highlight">Embedded AI should not be forced into every project. If a task needs large language models, heavy vision pipelines, or frequent retraining on-device, a microcontroller alone is usually the wrong platform and a stronger edge computer is a better fit.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE 5: ARDUINO / RASPBERRY PI            -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-arduino">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 5</div><h1>Arduino &amp; Raspberry Pi</h1></div></div>
+  <div class="container page-body">
+
+    <h2 class="sec">5.1 Arduino Platform</h2>
+    <div class="def-box"><strong>Definition</strong>Arduino is an open-source electronics prototyping platform based on flexible, easy-to-use hardware and software. It consists of a microcontroller board and the Arduino IDE (Integrated Development Environment) for writing C/C++ sketches.</div>
+
+    <h3 class="sub">Arduino Uno — Key Specs</h3>
+    <div class="diagram">
+<span class="comment">┌────────────────────────────────────────┐</span>
+│         <span class="label">Arduino Uno (ATmega328P)</span>        │
+<span class="comment">├──────────────┬─────────────────────────┤</span>
+│ Microcontroller│ ATmega328P             │
+│ Operating Voltage│ 5V                  │
+│ Digital I/O   │ 14 pins (6 PWM)        │
+│ Analog Inputs │ 6 pins (10-bit ADC)    │
+│ Flash Memory  │ 32 KB (0.5 KB bootldr) │
+│ SRAM          │ 2 KB                   │
+│ EEPROM        │ 1 KB                   │
+│ Clock Speed   │ 16 MHz                 │
+│ USB Interface │ Type B                 │
+<span class="comment">├──────────────┴─────────────────────────┤</span>
+│  <span class="label">AI Capability:</span> Basic ML with EloquentML  │
+│  <span class="label">Best For:</span> Sensors, motors, displays     │
+<span class="comment">└────────────────────────────────────────┘</span></div>
+
+    <h3 class="sub">Arduino Nano 33 BLE Sense — AI-capable Board</h3>
+    <table class="content-table">
+      <tr><th>Feature</th><th>Specification</th></tr>
+      <tr><td>MCU</td><td>nRF52840 (ARM Cortex-M4 @ 64 MHz)</td></tr>
+      <tr><td>RAM / Flash</td><td>256 KB / 1 MB</td></tr>
+      <tr><td>Connectivity</td><td>Bluetooth 5.0 BLE</td></tr>
+      <tr><td>Sensors</td><td>IMU, Microphone, Temp, Humidity, Colour, Proximity</td></tr>
+      <tr><td>AI Framework</td><td>TensorFlow Lite Micro, Edge Impulse</td></tr>
+      <tr><td>AI Use Cases</td><td>Gesture recognition, keyword spotting, fall detection</td></tr>
+    </table>
+
+    <h2 class="sec">5.2 Raspberry Pi</h2>
+    <div class="def-box"><strong>Definition</strong>Raspberry Pi is a series of small single-board computers (SBCs) developed by the Raspberry Pi Foundation. Unlike MCUs, it runs a full Linux OS (Raspberry Pi OS), enabling Python-based AI frameworks like TensorFlow, PyTorch, and OpenCV.</div>
+
+    <h3 class="sub">Raspberry Pi 4 Model B — Specs</h3>
+    <div class="diagram">
+<span class="comment">┌────────────────────────────────────────────────────┐</span>
+│            <span class="label">Raspberry Pi 4 Model B</span>                  │
+<span class="comment">├──────────────────┬─────────────────────────────────┤</span>
+│ SoC              │ BCM2711 (Cortex-A72 Quad @ 1.8GHz)│
+│ RAM              │ 1 GB / 2 GB / 4 GB / 8 GB LPDDR4 │
+│ Storage          │ MicroSD + USB 3.0 boot            │
+│ GPU              │ VideoCore VI (OpenGL ES 3.1)       │
+│ Connectivity     │ Gigabit Ethernet, Wi-Fi, BT 5.0   │
+│ USB              │ 2× USB 3.0 + 2× USB 2.0           │
+│ Display          │ 2× micro-HDMI (4K@60fps)          │
+│ GPIO             │ 40-pin header                     │
+│ OS               │ Raspberry Pi OS (Debian-based)    │
+<span class="comment">├──────────────────┴─────────────────────────────────┤</span>
+│  <span class="label">AI Frameworks:</span> TF, PyTorch, OpenCV, MediaPipe     │
+│  <span class="label">AI Use Cases:</span> Face recognition, object detection  │
+│  <span class="label">Accelerator:</span> Google Coral USB Edge TPU         │
+<span class="comment">└────────────────────────────────────────────────────┘</span></div>
+
+    <h2 class="sec">5.3 Arduino vs Raspberry Pi — Comparison</h2>
+    <table class="content-table">
+      <tr><th>Aspect</th><th>Arduino Uno</th><th>Arduino Nano 33 BLE</th><th>Raspberry Pi 4</th></tr>
+      <tr><td>Type</td><td>Microcontroller</td><td>AI Microcontroller</td><td>Single Board Computer</td></tr>
+      <tr><td>OS</td><td>None (bare metal)</td><td>None</td><td>Linux (Raspberry Pi OS)</td></tr>
+      <tr><td>Power</td><td>~0.05W</td><td>~0.02W</td><td>~3–7W</td></tr>
+      <tr><td>Programming</td><td>C/C++ (Arduino IDE)</td><td>C/C++, Edge Impulse</td><td>Python, C, Node.js</td></tr>
+      <tr><td>Real-time</td><td>Yes (direct GPIO)</td><td>Yes</td><td>No (Linux latency)</td></tr>
+      <tr><td>AI Capability</td><td>Limited</td><td>TinyML capable</td><td>Full ML frameworks</td></tr>
+      <tr><td>Cost (approx.)</td><td>~$5–15</td><td>~$30</td><td>~$35–75</td></tr>
+    </table>
+
+    <h2 class="sec">5.4 When Should You Use Each Platform?</h2>
+    <table class="content-table">
+      <tr><th>Scenario</th><th>Best platform</th><th>Why it fits</th></tr>
+      <tr><td>Basic embedded learning</td><td>Arduino Uno</td><td>Very low learning barrier, simple GPIO control, huge tutorial ecosystem</td></tr>
+      <tr><td>Low-power AI sensing</td><td>Arduino Nano 33 BLE Sense</td><td>On-board sensors plus TinyML-friendly MCU architecture</td></tr>
+      <tr><td>Computer vision or dashboard logic</td><td>Raspberry Pi</td><td>Runs Linux, Python, OpenCV, camera stacks, and richer software services</td></tr>
+      <tr><td>Reliable real-time control</td><td>Arduino or another MCU</td><td>Bare-metal or RTOS control avoids Linux scheduling latency</td></tr>
+      <tr><td>Gateway plus edge analytics</td><td>Hybrid MCU + Raspberry Pi</td><td>MCU handles sensing while Pi manages networking, UI, and heavier analytics</td></tr>
+    </table>
+
+    <h2 class="sec">5.5 Hybrid Architecture: MCU + Raspberry Pi</h2>
+    <p class="body">In advanced embedded systems, the best design often uses both classes of hardware. The MCU handles deterministic sensing, motor control, and low-power tasks, while Raspberry Pi acts as a gateway, dashboard node, local server, or vision processor.</p>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">MCU side</span>
+        <h4>Real-time sensing and actuation</h4>
+        <p>The microcontroller reads sensors with precise timing, drives motors or relays, and keeps the physical system responsive even if network services fail.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Pi side</span>
+        <h4>Compute, UI, and networking</h4>
+        <p>Raspberry Pi can host a dashboard, MQTT broker, camera pipeline, local database, or cloud sync service without overloading the MCU.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Communication</span>
+        <h4>UART, SPI, I2C, USB, or MQTT bridge</h4>
+        <p>The two devices exchange structured data such as sensor summaries, prediction labels, commands, and health status.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Best outcome</span>
+        <h4>Balanced edge system</h4>
+        <p>This split improves robustness, keeps control loops deterministic, and still enables richer software features where needed.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">5.6 Recommended Project Stacks</h2>
+    <table class="content-table">
+      <tr><th>Project type</th><th>Recommended hardware</th><th>Software stack</th><th>Reason</th></tr>
+      <tr><td>Basic sensor project</td><td>Arduino Uno</td><td>Arduino IDE + C/C++</td><td>Fastest path for fundamental embedded work</td></tr>
+      <tr><td>Gesture or audio TinyML</td><td>Nano 33 BLE Sense / nRF52</td><td>TensorFlow Lite Micro / Edge Impulse</td><td>Built-in sensors and low-power inference support</td></tr>
+      <tr><td>Smart home controller</td><td>ESP32 + optional Raspberry Pi hub</td><td>Arduino framework or ESP-IDF + MQTT</td><td>Wireless connectivity plus central automation logic</td></tr>
+      <tr><td>Industrial monitor</td><td>STM32 + Raspberry Pi gateway</td><td>RTOS firmware + local Linux dashboard</td><td>Combines real-time acquisition with richer analytics</td></tr>
+      <tr><td>Camera-based edge AI</td><td>Raspberry Pi 4 + accelerator</td><td>Python, OpenCV, TensorFlow Lite</td><td>MCUs alone are too constrained for heavier image tasks</td></tr>
+    </table>
+
+    <h2 class="sec">5.7 Strengths and Limitations</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>Arduino strengths</h4><p>Simple toolchain, direct hardware control, fast prototyping, and excellent educational value.</p></div>
+      <div class="info-card"><h4>Arduino limitations</h4><p>Classic boards have very limited RAM and storage, so complex networking and AI pipelines are constrained.</p></div>
+      <div class="info-card"><h4>Raspberry Pi strengths</h4><p>Linux ecosystem, camera support, Python libraries, local dashboards, and support for richer edge applications.</p></div>
+      <div class="info-card"><h4>Raspberry Pi limitations</h4><p>Higher power draw, slower boot, SD-card dependence, and weaker deterministic timing than MCUs.</p></div>
+      <div class="info-card"><h4>Hybrid system strengths</h4><p>Combines hard real-time control with stronger local computing and networking capability.</p></div>
+      <div class="info-card"><h4>Hybrid system limitations</h4><p>System integration, communication design, power architecture, and debugging become more complex.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE 6: APPLICATIONS                      -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-applications">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 6</div><h1>Real-world Applications</h1></div></div>
+  <div class="container page-body">
+
+    <h2 class="sec">6.1 Healthcare &amp; Wearables</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>🩺 ECG Arrhythmia Detection</h4><p>MCU + CNN classifies heart rhythms in real-time. Used in smartwatches (Apple Watch ECG chip).</p></div>
+      <div class="info-card"><h4>🩸 Continuous Glucose Monitor</h4><p>Low-power MCU reads electrochemical sensor, runs glucose prediction model, alerts patient.</p></div>
+      <div class="info-card"><h4>🦾 Prosthetic Limb Control</h4><p>EMG signals from residual limb classified by TinyML model to control robotic prosthetic fingers.</p></div>
+    </div>
+
+    <h2 class="sec">6.2 Smart Home &amp; IoT</h2>
+    <div class="diagram">
+<span class="comment">┌─────────────────────────────────────────────────────────────┐</span>
+<span class="comment">│                    SMART HOME AI SYSTEM                     │</span>
+<span class="comment">└─────────────────────────────────────────────────────────────┘</span>
+                                                             
+  [<span class="label">Voice MCU</span>]──keyword detect──→ [Hub MCU] ──MQTT──→ [Cloud] 
+  [<span class="label">Motion Sensor MCU</span>]──presence──→                          
+  [<span class="label">Smart Lock MCU</span>]──face ID (camera + CNN)──→               
+  [<span class="label">Thermostat MCU</span>]──occupancy predict──→ [HVAC Control]   
+  [<span class="label">Energy Meter MCU</span>]──anomaly detect──→ [Alert App]       </div>
+
+    <h2 class="sec">6.3 Agriculture (Precision Farming)</h2>
+    <table class="content-table">
+      <tr><th>Application</th><th>MCU</th><th>AI Task</th><th>Outcome</th></tr>
+      <tr><td>Soil monitoring</td><td>ESP32</td><td>Moisture + NPK prediction</td><td>Optimal irrigation</td></tr>
+      <tr><td>Crop disease detection</td><td>Raspberry Pi Zero</td><td>Leaf image CNN classification</td><td>Early disease alert</td></tr>
+      <tr><td>Automated irrigation</td><td>STM32 + ESP8266</td><td>Weather + sensor fusion</td><td>25–40% water saving</td></tr>
+      <tr><td>Livestock tracking</td><td>nRF52 BLE</td><td>Anomaly detection (behavior)</td><td>Disease early warning</td></tr>
+    </table>
+
+    <h2 class="sec">6.4 Industrial Automation</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>🏭 Predictive Maintenance</h4><p>Vibration sensors on motors → MCU runs anomaly detection → alerts before machine fails. Saves millions in downtime.</p></div>
+      <div class="info-card"><h4>🤖 Collaborative Robots</h4><p>Cobot joint controllers use MCUs with real-time ML for safe human proximity detection.</p></div>
+      <div class="info-card"><h4>🔍 Visual Inspection</h4><p>Camera + MCU CNN classifies product defects on manufacturing lines at 60+ FPS.</p></div>
+    </div>
+
+    <h2 class="sec">6.5 Automotive Systems</h2>
+    <div class="highlight">🚗 Modern vehicles contain 100+ MCUs. AI-enhanced MCUs handle: adaptive cruise control (radar + ML), driver drowsiness detection (camera + CNN), tyre pressure prediction, engine fault diagnosis, and autonomous parking assist.</div>
+
+    <h2 class="sec">6.6 Environmental Monitoring</h2>
+    <table class="content-table">
+      <tr><th>System</th><th>Sensors</th><th>AI Task</th></tr>
+      <tr><td>Air quality station</td><td>CO₂, PM2.5, NO₂</td><td>Pollution source classification</td></tr>
+      <tr><td>Flood warning</td><td>Water level, rainfall</td><td>Flood prediction 6 hours ahead</td></tr>
+      <tr><td>Wildlife monitoring</td><td>Acoustic, camera trap</td><td>Species identification via audio/vision</td></tr>
+    </table>
+
+    <h2 class="sec">6.7 Smart Cities and Public Infrastructure</h2>
+    <table class="content-table">
+      <tr><th>Infrastructure area</th><th>Embedded platform</th><th>AI-enabled function</th><th>Expected benefit</th></tr>
+      <tr><td>Smart street lighting</td><td>Low-power MCU + occupancy sensor</td><td>Adaptive brightness based on traffic and pedestrian flow</td><td>Lower power usage and longer lamp life</td></tr>
+      <tr><td>Traffic junction control</td><td>MCU + camera or radar gateway</td><td>Queue estimation and adaptive signal timing</td><td>Reduced congestion and improved safety</td></tr>
+      <tr><td>Waste collection node</td><td>ESP32 / LPWAN sensor node</td><td>Fill-level prediction and route optimisation</td><td>Lower fuel use and better service planning</td></tr>
+      <tr><td>Water pipeline monitor</td><td>Industrial MCU + pressure sensors</td><td>Anomaly detection for leaks and burst risk</td><td>Faster maintenance response</td></tr>
+    </table>
+
+    <h2 class="sec">6.8 Cross-Domain Engineering Comparison</h2>
+    <table class="content-table">
+      <tr><th>Domain</th><th>Main sensors</th><th>AI task</th><th>Main advantage</th><th>Main challenge</th></tr>
+      <tr><td>Healthcare</td><td>ECG, PPG, accelerometer</td><td>Classification and anomaly detection</td><td>Continuous low-power monitoring</td><td>Accuracy and safety validation</td></tr>
+      <tr><td>Smart home</td><td>Audio, PIR, temperature, camera</td><td>Wake-word, occupancy, energy prediction</td><td>Privacy-friendly local automation</td><td>Multi-device interoperability</td></tr>
+      <tr><td>Agriculture</td><td>Moisture, weather, acoustic, image</td><td>Prediction and early warning</td><td>Works in remote environments</td><td>Harsh outdoor operating conditions</td></tr>
+      <tr><td>Industry</td><td>Vibration, current, temperature, vision</td><td>Predictive maintenance and defect detection</td><td>Reduces downtime and waste</td><td>False alarms can be expensive</td></tr>
+      <tr><td>Automotive</td><td>Radar, IMU, pressure, camera</td><td>Driver monitoring and fault diagnosis</td><td>Fast local safety decisions</td><td>Functional safety requirements</td></tr>
+      <tr><td>Environment</td><td>Gas, rainfall, water level, acoustic</td><td>Forecasting and classification</td><td>Supports long-duration field deployment</td><td>Noise, drift, and weather exposure</td></tr>
+    </table>
+
+    <h2 class="sec">6.9 Benefits and Limitations of Embedded AI Applications</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">Benefit</span>
+        <h4>Fast local response</h4>
+        <p>MCUs can make decisions within milliseconds without waiting for a cloud server. This is critical in alarms, control loops, and health alerts.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Benefit</span>
+        <h4>Lower bandwidth and better privacy</h4>
+        <p>Instead of sending raw sensor streams continuously, the device can transmit only events, scores, or short summaries.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Limitation</span>
+        <h4>Model complexity remains constrained</h4>
+        <p>MCUs cannot run very large models or long vision pipelines without simplifying the problem or adding stronger edge hardware.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Limitation</span>
+        <h4>Validation is domain-specific</h4>
+        <p>A model that works well in the lab may fail under vibration, noise, weather, or unusual user behaviour in the field.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">6.10 Example System Design Flow</h2>
+    <p class="body">A real application usually follows the same pattern across domains: capture sensor data, extract or format the signal, run a compact model, apply a decision threshold, and then trigger a safe action. The difference between sectors lies in sensor choice, validation depth, and consequence of error.</p>
+    <table class="content-table">
+      <tr><th>Stage</th><th>Embedded action</th><th>Example outcome</th></tr>
+      <tr><td>Sensing</td><td>MCU samples sensor data at a controlled rate</td><td>Vibration stream, ECG window, or motion frame is captured</td></tr>
+      <tr><td>Pre-processing</td><td>Filtering, normalisation, framing, or feature extraction</td><td>Noise is reduced before inference</td></tr>
+      <tr><td>Inference</td><td>Quantised model produces a class, score, or anomaly value</td><td>Machine fault probability or gesture label is computed</td></tr>
+      <tr><td>Decision</td><td>Thresholds and logic decide whether to act immediately</td><td>Alarm, relay action, message, or stored event is triggered</td></tr>
+      <tr><td>Feedback</td><td>Result is logged locally or sent to a gateway/cloud</td><td>Operator dashboard or mobile app receives the summary</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE 7: FUTURE TRENDS                     -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-future">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 7</div><h1>Future Trends</h1></div></div>
+  <div class="container page-body">
+
+    <h2 class="sec">7.1 Neuromorphic Computing</h2>
+    <div class="def-box"><strong>Definition</strong>Neuromorphic computing uses chip architectures inspired by the human brain's neural structure. Instead of clock-driven von Neumann computation, neuromorphic chips use asynchronous spiking neural networks (SNNs) that are 100–1000× more energy-efficient.</div>
+    <div class="info-grid">
+      <div class="info-card"><h4>Intel Loihi 2</h4><p>128 neuromorphic cores, 1 million neurons, 120 million synapses. Processes vision &amp; audio with micro-watts.</p></div>
+      <div class="info-card"><h4>IBM TrueNorth</h4><p>4096 neurosynaptic cores, 1 million neurons. Used in DARPA projects for always-on sensing.</p></div>
+      <div class="info-card"><h4>BrainScaleS (EU)</h4><p>Physical emulation of neural dynamics. 4× faster than biological neurons.</p></div>
+    </div>
+
+    <h2 class="sec">7.2 AIoT — AI + Internet of Things</h2>
+    <p class="body">AIoT is the integration of AI capabilities into IoT infrastructure. Rather than sending all sensor data to the cloud, AIoT devices process data locally on AI-enhanced MCUs and only transmit insights.</p>
+    <div class="diagram">
+<span class="comment">╔══════════════ TRADITIONAL IoT vs AIoT ══════════════╗</span>
+│                                                     │
+│  <span class="label">Traditional IoT:</span>                                  │
+│  [Sensor MCU] ──all raw data──→ [Cloud AI Server]   │
+│                ←── command ───                      │
+│  Latency: 50–500ms  |  Bandwidth: HIGH              │
+│                                                     │
+│  <span class="label">AIoT:</span>                                            │
+│  [Sensor MCU + TinyML] ──insight only──→ [Cloud]   │
+│  Inference: LOCAL (0–2ms)                           │
+│  Latency: &lt;2ms  |  Bandwidth: 90% LESS             │
+│  Privacy: ✅  |  Offline: ✅                        │
+<span class="comment">╚═════════════════════════════════════════════════════╝</span></div>
+
+    <h2 class="sec">7.3 MCU Trends: 2024–2030 Roadmap</h2>
+    <table class="content-table">
+      <tr><th>Trend</th><th>Description</th><th>Expected Timeline</th></tr>
+      <tr><td>Integrated NPU on MCU</td><td>Dedicated neural processing units inside standard MCUs (e.g., STM32N6 with 600 GOPS)</td><td>2024–2026</td></tr>
+      <tr><td>RISC-V AI MCUs</td><td>Open-source ISA MCUs with vector extensions for ML (SiFive P550, Espressif ESP32-P4)</td><td>2024–2027</td></tr>
+      <tr><td>Federated Learning on MCU</td><td>MCUs learn from local data and share only model updates — privacy-preserving distributed AI</td><td>2026–2028</td></tr>
+      <tr><td>3D Stacked MCU+Memory</td><td>In-memory computing reduces data movement energy by 10×</td><td>2027–2030</td></tr>
+      <tr><td>Sub-threshold AI chips</td><td>MCUs operating at 0.3V for years on a single coin cell with continuous AI inference</td><td>2028–2030</td></tr>
+    </table>
+
+    <h2 class="sec">7.4 Challenges Ahead</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>⚡ Energy Constraints</h4><p>Balancing AI model complexity with battery life remains the core design challenge.</p></div>
+      <div class="info-card"><h4>🔒 Security</h4><p>MCUs with AI models are targets for adversarial attacks and model extraction. Secure enclaves (TrustZone) are one solution.</p></div>
+      <div class="info-card"><h4>🔧 Developer Tooling</h4><p>Debugging AI on MCUs is harder than on cloud — limited logging, no debugger for inference issues.</p></div>
+      <div class="info-card"><h4>📏 Model Accuracy</h4><p>Compressed TinyML models lose accuracy vs full-size models. Research in NAS and quantisation-aware training is addressing this.</p></div>
+    </div>
+
+    <h2 class="sec">7.5 Emerging Processor Directions</h2>
+    <table class="content-table">
+      <tr><th>Direction</th><th>What changes technically</th><th>Main benefit</th><th>Main concern</th></tr>
+      <tr><td>NPU-enabled MCUs</td><td>Dedicated neural acceleration blocks are added beside the CPU and DSP.</td><td>Far faster inference with lower energy per prediction.</td><td>Vendor lock-in and toolchain maturity.</td></tr>
+      <tr><td>RISC-V embedded AI</td><td>Open ISA cores gain vector and DSP extensions tailored for signal processing.</td><td>Customisable and cost-flexible platform design.</td><td>Software ecosystem is still catching up.</td></tr>
+      <tr><td>In-memory computing</td><td>Memory arrays perform parts of MAC operations near stored weights.</td><td>Reduced data movement and lower latency.</td><td>Difficult manufacturing and limited mainstream availability.</td></tr>
+      <tr><td>Event-driven neuromorphic devices</td><td>Spiking neural networks process sparse events rather than dense clocked data.</td><td>Excellent power efficiency for always-on sensing.</td><td>Programming model is unfamiliar to most developers.</td></tr>
+    </table>
+
+    <h2 class="sec">7.6 Future Use Cases Likely to Grow</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">Healthcare</span>
+        <h4>Continuous preventive diagnostics</h4>
+        <p>Wearables and implantable devices will move from simple threshold alarms to compact predictive models that track risk trends over time.</p>
+        <p><strong>Specific use case:</strong> on-device arrhythmia risk scoring with private patient data retained locally.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Industrial</span>
+        <h4>Distributed autonomous maintenance</h4>
+        <p>Instead of one central edge computer, small AI nodes will sit directly on motors, pumps, and conveyor modules.</p>
+        <p><strong>Specific use case:</strong> vibration-based fault isolation that identifies which subsystem needs service.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Consumer</span>
+        <h4>Always-on private assistants</h4>
+        <p>MCU-class voice and gesture models will enable instant interaction without streaming personal data to cloud services.</p>
+        <p><strong>Specific use case:</strong> offline wake-word, intent classification, and home-device control.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Mobility</span>
+        <h4>Predictive embedded safety</h4>
+        <p>Vehicles, drones, and micromobility systems will increasingly run local models for fault anticipation and safer control handoff.</p>
+        <p><strong>Specific use case:</strong> battery-health estimation and anomaly detection in electric vehicles.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">7.7 Benefits, Risks, and Ethical Questions</h2>
+    <table class="content-table">
+      <tr><th>Area</th><th>Positive impact</th><th>Risk if handled poorly</th></tr>
+      <tr><td>Privacy</td><td>Local inference reduces raw-data transmission.</td><td>Users may wrongly assume total privacy if telemetry is still uploaded.</td></tr>
+      <tr><td>Accessibility</td><td>Low-cost AI nodes can bring smart systems into smaller products and rural deployments.</td><td>Poor-quality models can create unreliable automation in critical environments.</td></tr>
+      <tr><td>Autonomy</td><td>Real-time decisions improve responsiveness and independence from cloud connectivity.</td><td>Over-trusting automatic actions can create safety hazards when models drift.</td></tr>
+      <tr><td>Sustainability</td><td>Energy-efficient local intelligence can reduce server load and bandwidth use.</td><td>Fast hardware turnover can increase electronic waste if designs are not maintainable.</td></tr>
+    </table>
+
+    <h2 class="sec">7.8 What Students Should Learn Next</h2>
+    <p class="body">A strong future-facing embedded AI engineer needs more than C programming. The skill stack now includes signal processing, real-time scheduling, dataset design, quantised model deployment, security fundamentals, and measurement-driven optimisation.</p>
+    <div class="type-link-row">
+      <a href="#" class="type-link nav-card" data-page="roadmap">Open project deployment roadmap</a>
+      <a href="#" class="type-link nav-card" data-page="security">Review security and reliability</a>
+      <a href="#" class="type-link nav-card" data-page="testing">See validation workflow</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE 8: ARCHITECTURE                      -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-architecture">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 8</div><h1>Microcontroller Architecture Deep-Dive</h1></div></div>
+  <div class="container page-body">
+
+    <h2 class="sec">8.1 Internal Architecture of a Typical MCU</h2>
+    <div class="diagram">
+<span class="comment">╔══════════════════════════════════════════════════════════════╗</span>
+<span class="comment">║          MICROCONTROLLER INTERNAL ARCHITECTURE               ║</span>
+<span class="comment">╠══════════════════════════════════════════════════════════════╣</span>
+║                                                              ║
+║  ┌─────────────────────────────────────────────────────┐    ║
+║  │                   <span class="label">CPU CORE</span>                         │    ║
+║  │  ┌───────────┐  ┌────────────┐  ┌───────────────┐  │    ║
+║  │  │    ALU    │  │   Control  │  │   Registers   │  │    ║
+║  │  │(Arithmetic│  │    Unit    │  │  (R0–R15,     │  │    ║
+║  │  │  &amp; Logic) │  │ (Decode/   │  │   PC, SP,    │  │    ║
+║  │  │           │  │  Execute)  │  │   SREG)       │  │    ║
+║  │  └─────┬─────┘  └─────┬──────┘  └───────┬───────┘  │    ║
+║  └────────┼──────────────┼─────────────────┼──────────┘    ║
+║           └──────────────┼─────────────────┘               ║
+║                   <span class="label">Internal Data Bus</span>                        ║
+║  ┌────────┐  ┌────────┐  ┌────────┐  ┌───────────────────┐ ║
+║  │ Flash  │  │  SRAM  │  │ EEPROM │  │   Peripherals     │ ║
+║  │(Program│  │ (Data  │  │(Non-vol│  │ ┌─────┐ ┌───────┐ │ ║
+║  │ Memory)│  │  Mem.) │  │ Data)  │  │ │GPIO │ │UART/  │ │ ║
+║  └────────┘  └────────┘  └────────┘  │ │Pins │ │SPI/I²C│ │ ║
+║                                       │ └─────┘ └───────┘ │ ║
+║  ┌────────┐  ┌────────┐  ┌────────┐  │ ┌─────┐ ┌───────┐ │ ║
+║  │ Clock  │  │  POR   │  │Watchdog│  │ │ ADC │ │Timers │ │ ║
+║  │(Osc/   │  │ Reset  │  │ Timer  │  │ └─────┘ └───────┘ │ ║
+║  │ PLL)   │  │        │  │        │  └───────────────────┘ ║
+║  └────────┘  └────────┘  └────────┘                        ║
+<span class="comment">╚══════════════════════════════════════════════════════════════╝</span></div>
+
+    <h2 class="sec">8.2 CPU Components Explained</h2>
+    <table class="content-table">
+      <tr><th>Component</th><th>Function</th></tr>
+      <tr><td>ALU (Arithmetic Logic Unit)</td><td>Performs arithmetic (+, −, ×) and logical (AND, OR, NOT, XOR) operations on data</td></tr>
+      <tr><td>Control Unit (CU)</td><td>Fetches instructions from memory, decodes them, and generates control signals</td></tr>
+      <tr><td>Program Counter (PC)</td><td>Register holding the address of the next instruction to execute</td></tr>
+      <tr><td>Stack Pointer (SP)</td><td>Points to the top of the stack in SRAM — used for subroutine calls</td></tr>
+      <tr><td>Status Register (SREG)</td><td>Stores flags (Zero, Carry, Overflow, Negative) set by ALU operations</td></tr>
+      <tr><td>General Purpose Registers</td><td>R0–R31 (AVR) — fast temporary storage for CPU operations</td></tr>
+    </table>
+
+    <h2 class="sec">8.3 Memory Types</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>🔵 Flash (Program Memory)</h4><p>Non-volatile. Stores the firmware/program. Read-only during execution. 10,000–100,000 write cycles. Typically 32 KB to 2 MB.</p></div>
+      <div class="info-card"><h4>🟡 SRAM (Data Memory)</h4><p>Volatile. Stores variables, stack, heap during runtime. Lost on power off. Fast access. 2 KB to 1 MB on MCUs.</p></div>
+      <div class="info-card"><h4>🟢 EEPROM</h4><p>Non-volatile data storage. Survives power loss. Used for config data, calibration values. Slower writes. ~1 KB typical.</p></div>
+      <div class="info-card"><h4>🔴 ROM/OTP</h4><p>One-Time Programmable memory. Used for bootloaders and fixed constants. Cannot be modified after programming.</p></div>
+    </div>
+
+    <h2 class="sec">8.4 Instruction Execution Cycle (Fetch-Decode-Execute)</h2>
+    <div class="diagram">
+<span class="comment">┌──────────────────────────────────────────────────────────┐</span>
+<span class="comment">│           INSTRUCTION EXECUTION CYCLE                    │</span>
+<span class="comment">└──────────────────────────────────────────────────────────┘</span>
+
+  Step 1: <span class="label">FETCH</span>                                            
+    PC → Memory Address Bus                                  
+    Memory[PC] → Instruction Register (IR)                  
+    PC = PC + 1  (point to next instruction)                 
+
+  Step 2: <span class="label">DECODE</span>                                           
+    Control Unit decodes opcode in IR                        
+    Identifies: operation type, source/dest registers        
+
+  Step 3: <span class="label">EXECUTE</span>                                          
+    ALU performs the operation                               
+    Result stored in register or memory                      
+    Flags updated in SREG                                    
+
+  Step 4: <span class="label">WRITEBACK</span> (if applicable)                        
+    Result written to destination register/memory            
+                                                             
+  <span class="arrow">→ Repeat for next instruction</span></div>
+
+    <h2 class="sec">8.5 Bus System and Peripheral Coordination</h2>
+    <table class="content-table">
+      <tr><th>Subsystem</th><th>Role inside the MCU</th><th>Why it matters in practice</th></tr>
+      <tr><td>Address bus</td><td>Selects memory or peripheral locations.</td><td>Determines how the CPU reaches Flash, SRAM, registers, and mapped devices.</td></tr>
+      <tr><td>Data bus</td><td>Transfers values between CPU, memory, and peripherals.</td><td>Bus width affects throughput and can become a bottleneck during signal-heavy tasks.</td></tr>
+      <tr><td>Control bus</td><td>Carries read/write and timing control signals.</td><td>Synchronises communication so peripherals respond correctly.</td></tr>
+      <tr><td>Peripheral bridge</td><td>Connects slower peripheral blocks to the faster CPU domain.</td><td>Allows timers, UART, SPI, ADC, and GPIO to operate without redesigning the CPU core.</td></tr>
+    </table>
+
+    <h2 class="sec">8.6 Interrupts, Timers, and DMA</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">Interrupts</span>
+        <h4>Immediate event handling</h4>
+        <p>Interrupts let hardware pause normal program flow when urgent events occur, such as sensor thresholds, serial data arrival, or timer expiry.</p>
+        <p><strong>Use case:</strong> capturing encoder pulses in a motor-control loop without polling every pin continuously.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Timers</span>
+        <h4>Precise hardware time base</h4>
+        <p>Timers generate delays, PWM signals, periodic sampling triggers, and event measurement with far higher precision than software loops.</p>
+        <p><strong>Use case:</strong> creating stable PWM for a BLDC motor or LED dimming system.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">DMA</span>
+        <h4>Moving data without CPU overhead</h4>
+        <p>Direct Memory Access transfers samples or packets between peripherals and memory while the CPU performs other work.</p>
+        <p><strong>Use case:</strong> streaming ADC data into a buffer for TinyML pre-processing without dropping samples.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Trade-off</span>
+        <h4>Concurrency adds complexity</h4>
+        <p>These features improve throughput and determinism, but they demand careful buffer management, timing analysis, and debugging discipline.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">8.7 Memory Map and Boot Flow</h2>
+    <table class="content-table">
+      <tr><th>Boot stage</th><th>What the MCU does</th><th>Design implication</th></tr>
+      <tr><td>Reset vector</td><td>Execution starts from a fixed address after power-on or reset.</td><td>The linker and startup code must place the first instructions correctly.</td></tr>
+      <tr><td>Startup routine</td><td>Initialises stack pointer, copies data sections, clears BSS, and sets clocks.</td><td>Without this stage, global variables and runtime state are undefined.</td></tr>
+      <tr><td>Peripheral setup</td><td>GPIO, timers, buses, ADCs, and communication blocks are configured.</td><td>System behaviour depends heavily on correct register-level initialisation.</td></tr>
+      <tr><td>Main application</td><td>Control loop, RTOS tasks, or event-driven firmware begins.</td><td>The quality of architecture decisions determines latency, power draw, and reliability.</td></tr>
+      <tr><td>Bootloader / OTA layer</td><td>Optional code validates, updates, or rolls back firmware images.</td><td>Essential for secure remote maintenance in modern connected products.</td></tr>
+    </table>
+
+    <h2 class="sec">8.8 Architecture Design Trade-offs</h2>
+    <p class="body">There is no single best microcontroller architecture. Engineers choose among simplicity, cost, determinism, memory size, peripheral richness, and AI capability. An 8-bit MCU can still be the right answer for deterministic control, while a Cortex-M or AI MCU becomes necessary when the system must run signal processing, secure communication, or compact inference models at the same time.</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>Low-end architecture</h4><p>Best for simple control, low BOM cost, and long battery life, but limited for advanced analytics.</p></div>
+      <div class="info-card"><h4>Mid-range 32-bit MCU</h4><p>Best balance for modern products requiring connectivity, DSP, and structured firmware design.</p></div>
+      <div class="info-card"><h4>AI-focused MCU</h4><p>Useful when inference must be local and fast, but memory planning, security, and toolchain quality become more critical.</p></div>
+    </div>
+    <div class="type-link-row">
+      <a href="#" class="type-link nav-card" data-page="types">Compare MCU families again</a>
+      <a href="#" class="type-link nav-card" data-page="roadmap">Move to deployment roadmap</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE 9: GALLERY                           -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-gallery">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 9</div><h1>Project Gallery</h1></div></div>
+  <div class="container page-body">
+    <p class="body">A visual reference of key hardware platforms, circuit diagrams, and architectural illustrations covered in this project.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item"><div class="gallery-img">🔌</div><div class="gallery-info"><h4>Arduino Uno Board</h4><p>ATmega328P-based MCU with 14 digital I/O pins, 6 analog inputs, USB interface. The most widely used learning MCU globally.</p></div></div>
+      <div class="gallery-item"><div class="gallery-img">🍓</div><div class="gallery-info"><h4>Raspberry Pi 4</h4><p>Quad-core Cortex-A72 SBC. Runs full Linux OS, supports TensorFlow &amp; OpenCV for edge AI applications.</p></div></div>
+      <div class="gallery-item"><div class="gallery-img">📡</div><div class="gallery-info"><h4>ESP32 Dev Board</h4><p>Dual-core 240 MHz MCU with Wi-Fi + Bluetooth. Primary platform for TinyML IoT deployments.</p></div></div>
+      <div class="gallery-item"><div class="gallery-img">💙</div><div class="gallery-info"><h4>STM32 Nucleo Board</h4><p>ARM Cortex-M4 at 180 MHz. Industrial-grade MCU used in automotive, medical, and factory automation.</p></div></div>
+      <div class="gallery-item"><div class="gallery-img">🧠</div><div class="gallery-info"><h4>TinyML Inference Diagram</h4><p>Shows flow: sensor data → MCU inference → action. No cloud required. Latency &lt; 5ms.</p></div></div>
+      <div class="gallery-item"><div class="gallery-img">🏠</div><div class="gallery-info"><h4>Smart Home MCU Network</h4><p>ESP32 nodes (sensors) + Raspberry Pi hub + MQTT broker architecture for AI smart home.</p></div></div>
+      <div class="gallery-item"><div class="gallery-img">🌾</div><div class="gallery-info"><h4>Precision Agriculture Node</h4><p>Solar-powered ESP32 with soil sensors + LoRa radio. Runs simple ML model for irrigation decisions.</p></div></div>
+      <div class="gallery-item"><div class="gallery-img">🫀</div><div class="gallery-info"><h4>Wearable ECG Monitor</h4><p>nRF52840 + MAX30003 AFE chip. Classifies arrhythmia in real-time using quantised CNN on-chip.</p></div></div>
+      <div class="gallery-item"><div class="gallery-img">🤖</div><div class="gallery-info"><h4>Robot Arm Controller</h4><p>STM32 + stepper drivers + IMU. Inverse kinematics computed on MCU. AI for grasp planning.</p></div></div>
+      <div class="gallery-item"><div class="gallery-img">🔬</div><div class="gallery-info"><h4>Intel Loihi 2 Chip</h4><p>Neuromorphic processor. 128 cores, 1M neurons. Represents the future of ultra-low-power AI.</p></div></div>
+      <div class="gallery-item"><div class="gallery-img">📶</div><div class="gallery-info"><h4>LPWAN + MCU Sensor Node</h4><p>STM32L0 + SX1276 LoRa module. Battery life &gt;10 years. Sends sensor data km-range wirelessly.</p></div></div>
+      <div class="gallery-item"><div class="gallery-img">🚗</div><div class="gallery-info"><h4>Automotive MCU Array</h4><p>Modern EV contains 100+ MCUs. AI-enhanced units handle ADAS, battery management, infotainment.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE 10: QUIZ                             -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-roadmap">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 9</div><h1>Deployment Roadmap</h1></div></div>
+  <div class="container page-body">
+    <p class="body">A serious embedded AI project is complete only when the full path from idea to deployment is described. That means problem definition, sensor planning, model conversion, firmware integration, validation, and maintenance all need to be visible in the final presentation.</p>
+
+    <h2 class="sec">9.1 End-to-End Project Flow</h2>
+    <table class="content-table">
+      <tr><th>Phase</th><th>Main task</th><th>Key output</th><th>Main risk</th></tr>
+      <tr><td>Problem definition</td><td>Choose the real-world use case and success metric.</td><td>Clear problem statement with measurable goal.</td><td>Building a model before defining the device objective.</td></tr>
+      <tr><td>Data planning</td><td>Select sensors, sample rate, labels, and edge cases.</td><td>Collection protocol and structured dataset.</td><td>Training data that does not match the field environment.</td></tr>
+      <tr><td>Model creation</td><td>Train, quantise, and convert the model.</td><td>Compact deployable model file.</td><td>Accuracy dropping after compression.</td></tr>
+      <tr><td>Firmware integration</td><td>Connect sensing, preprocessing, inference, and control logic.</td><td>Working MCU firmware.</td><td>Timing instability, memory overflow, or unstable sampling.</td></tr>
+      <tr><td>Validation</td><td>Measure latency, memory, power, and prediction quality.</td><td>Readiness report with tuning decisions.</td><td>Lab performance failing under noise or motion.</td></tr>
+      <tr><td>Deployment</td><td>Plan secure updates, monitoring, and recovery path.</td><td>Lifecycle-ready device.</td><td>No rollback path after a bad update.</td></tr>
+    </table>
+
+    <h2 class="sec">9.2 Reference Deployment Blueprints</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">Smart Home</span>
+        <h4>Sensor node + gateway</h4>
+        <p>ESP32-class nodes perform first-level inference locally and send only events or summaries to a central hub.</p>
+        <p><strong>Specific use case:</strong> occupancy-aware lighting and anomaly alerts without streaming raw data continuously.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Healthcare</span>
+        <h4>Wearable alert node</h4>
+        <p>A low-power MCU samples ECG, PPG, or motion data and raises a local alert before syncing with a phone or gateway.</p>
+        <p><strong>Specific use case:</strong> on-device arrhythmia screening with privacy-friendly operation.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Industry</span>
+        <h4>Machine-side diagnostic node</h4>
+        <p>The MCU captures vibration or current signatures near the machine and reports anomaly scores to a controller.</p>
+        <p><strong>Specific use case:</strong> predictive maintenance without sending raw high-rate signals all day.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Agriculture</span>
+        <h4>Remote solar field node</h4>
+        <p>Battery or solar-powered MCUs combine sensing, simple TinyML prediction, and long-range communication.</p>
+        <p><strong>Specific use case:</strong> irrigation recommendation based on soil moisture, weather, and crop stage.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">9.3 What the Final Documentation Should Include</h2>
+    <table class="content-table">
+      <tr><th>Document item</th><th>What should be shown</th><th>Why it matters</th></tr>
+      <tr><td>Architecture page</td><td>Sensor path, MCU, communication block, and output action.</td><td>Shows full-system understanding.</td></tr>
+      <tr><td>Hardware selection</td><td>Why a specific MCU, sensor, and protocol were chosen.</td><td>Demonstrates engineering trade-offs.</td></tr>
+      <tr><td>Model summary</td><td>Dataset source, class count, model size, and quantisation method.</td><td>Makes the AI portion concrete.</td></tr>
+      <tr><td>Benchmark table</td><td>Latency, Flash, RAM, power, and accuracy.</td><td>Turns theory into measurable output.</td></tr>
+      <tr><td>Limitations</td><td>Failure cases, assumptions, and next improvements.</td><td>Adds technical maturity and realism.</td></tr>
+    </table>
+
+    <h2 class="sec">9.4 How to Make the Project Capstone-Level</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>Build one benchmark sheet</h4><p>Show inference time, model size, RAM, Flash, and power in one compact table.</p></div>
+      <div class="info-card"><h4>Add failure handling</h4><p>Explain what the system does if the sensor disconnects, noise increases, or confidence becomes low.</p></div>
+      <div class="info-card"><h4>Show upgrade direction</h4><p>List the next version: more sensors, stronger security, or better dataset coverage.</p></div>
+      <div class="info-card"><h4>Include deployment logic</h4><p>Explain whether the design is MCU-only, MCU plus gateway, or MCU plus cloud backup.</p></div>
+    </div>
+    <div class="type-link-row">
+      <a href="#" class="type-link nav-card" data-page="security">Go to security and reliability</a>
+      <a href="#" class="type-link nav-card" data-page="testing">Open validation chapter</a>
+    </div>
+
+    <h2 class="sec">9.5 Hardware and Software Stack Checklist</h2>
+    <table class="content-table">
+      <tr><th>Layer</th><th>Typical choice</th><th>Why it is included</th><th>What to justify in the report</th></tr>
+      <tr><td>Sensing layer</td><td>ECG, IMU, microphone, gas, soil, vibration sensor</td><td>Provides the raw signal for inference.</td><td>Sampling rate, accuracy, interface type, and environmental suitability.</td></tr>
+      <tr><td>Compute layer</td><td>ATmega, ESP32, STM32, nRF52, Cortex-M with DSP</td><td>Runs firmware and possibly the AI model.</td><td>Clock speed, RAM, Flash, power profile, and cost.</td></tr>
+      <tr><td>Model runtime</td><td>TFLite Micro, Edge Impulse library, CMSIS-NN stack</td><td>Executes the quantised model on-device.</td><td>Memory footprint, portability, and inference speed.</td></tr>
+      <tr><td>Communication layer</td><td>UART, BLE, Wi-Fi, LoRa, CAN, MQTT gateway</td><td>Sends summaries, alerts, or receives updates.</td><td>Bandwidth, power cost, range, and security method.</td></tr>
+      <tr><td>Control/output layer</td><td>Relay, buzzer, motor driver, display, app notification</td><td>Converts inference into useful action.</td><td>Safe fallback behaviour and latency requirement.</td></tr>
+    </table>
+
+    <h2 class="sec">9.6 Execution Timeline for a Semester Project</h2>
+    <div class="timeline">
+      <div class="timeline-item"><div class="year">Week 1-2</div><h4>Problem Selection and Literature Scan</h4><p>Select one real use case, identify the likely sensor path, and collect 4-6 reference systems from papers, blogs, or vendor examples.</p></div>
+      <div class="timeline-item"><div class="year">Week 3-4</div><h4>Hardware Choice and Dataset Planning</h4><p>Choose the MCU family, estimate memory budget, and define how data will be captured, labelled, and split.</p></div>
+      <div class="timeline-item"><div class="year">Week 5-7</div><h4>Model Development and Compression</h4><p>Train the baseline model, check accuracy, then quantise and measure the embedded footprint.</p></div>
+      <div class="timeline-item"><div class="year">Week 8-10</div><h4>Firmware Integration and Debugging</h4><p>Integrate sensor capture, buffering, inference, and output logic while checking timing and memory stability.</p></div>
+      <div class="timeline-item"><div class="year">Week 11-12</div><h4>Validation and Report Assembly</h4><p>Create benchmark tables, limitations, future work, and the final presentation narrative.</p></div>
+    </div>
+
+    <h2 class="sec">9.7 Deployment Risk Register</h2>
+    <table class="content-table">
+      <tr><th>Risk</th><th>Where it appears</th><th>Effect on project</th><th>Mitigation</th></tr>
+      <tr><td>Dataset mismatch</td><td>Training and field conditions differ.</td><td>Model works in demo but fails in real use.</td><td>Collect environment-specific samples and include edge cases.</td></tr>
+      <tr><td>Memory exhaustion</td><td>Large model, buffering, RTOS tasks, logging.</td><td>Crash, reset, or silent corruption.</td><td>Reserve memory margin and profile map/stack usage.</td></tr>
+      <tr><td>Power instability</td><td>Battery sag, regulator issues, brownout during radio or motor activity.</td><td>Random reset or corrupted update.</td><td>Brownout detection, decoupling, staged load design.</td></tr>
+      <tr><td>Operator misunderstanding</td><td>Result interpretation is unclear.</td><td>Wrong response to alerts or unsafe trust in AI output.</td><td>Provide confidence cues, clear state labels, and manual override.</td></tr>
+      <tr><td>Maintenance gap</td><td>No update or recalibration plan.</td><td>Accuracy degrades over time.</td><td>Define model versioning, recalibration interval, and recovery process.</td></tr>
+    </table>
+
+    <h2 class="sec">9.8 Final Submission Readiness</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">Presentation</span>
+        <h4>Story must be sequential</h4>
+        <p>Move cleanly from problem to hardware to AI model to deployment outcome. Reviewers should never wonder why a component exists.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Technical depth</span>
+        <h4>Show trade-offs explicitly</h4>
+        <p>Explain why your MCU, memory budget, and communication method are enough and where they are not enough.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Evidence</span>
+        <h4>Use measured numbers</h4>
+        <p>Latency, RAM, Flash, and accuracy figures make the project credible far more than long generic descriptions.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Professionalism</span>
+        <h4>Show lifecycle thinking</h4>
+        <p>Security, testing, update path, and future scope distinguish a serious capstone-style project from a simple demo.</p>
+      </article>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-security">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 10</div><h1>Security &amp; Reliability</h1></div></div>
+  <div class="container page-body">
+    <p class="body">Embedded AI devices are judged by trust, not just intelligence. A model that predicts well in the lab is still incomplete if the device can be spoofed, cannot recover after a reset, or becomes unsafe when a sensor fails.</p>
+
+    <h2 class="sec">10.1 Security Layers in Embedded AI Systems</h2>
+    <table class="content-table">
+      <tr><th>Layer</th><th>What must be protected</th><th>Practical method</th></tr>
+      <tr><td>Boot chain</td><td>Device startup and firmware authenticity.</td><td>Secure boot, signed image verification, rollback protection.</td></tr>
+      <tr><td>Stored firmware and model</td><td>Program logic, model weights, and calibration values.</td><td>Flash encryption, readout protection, restricted debug access.</td></tr>
+      <tr><td>Communication</td><td>Commands, telemetry, and OTA payloads.</td><td>Authenticated packets, secure transport, key rotation.</td></tr>
+      <tr><td>Runtime execution</td><td>Memory safety and privileged operations.</td><td>MPU/TrustZone, watchdogs, strict state machines.</td></tr>
+      <tr><td>Data privacy</td><td>Sensitive sensor readings and user behaviour.</td><td>Local inference and minimal telemetry by default.</td></tr>
+    </table>
+
+    <h2 class="sec">10.2 Reliability Design Patterns</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">Fail-safe</span>
+        <h4>Safe output on uncertainty</h4>
+        <p>When inference confidence is too low or sensor data is invalid, the device should revert to a conservative action.</p>
+        <p><strong>Use case:</strong> stop a motor or raise a warning instead of trusting a weak prediction.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Watchdog</span>
+        <h4>Automatic recovery from lockups</h4>
+        <p>A watchdog timer resets the MCU if the firmware hangs, deadlocks, or misses service deadlines.</p>
+        <p><strong>Use case:</strong> restoring a remote node after communication or DMA failure.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Graceful degradation</span>
+        <h4>Reduced-feature survival mode</h4>
+        <p>The system continues core monitoring even when AI inference or one sensing path becomes unavailable.</p>
+        <p><strong>Use case:</strong> fallback from model-based detection to threshold alarm mode.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Traceability</span>
+        <h4>Low-cost event logging</h4>
+        <p>Critical faults, update attempts, and low-confidence states should be logged for diagnosis.</p>
+        <p><strong>Use case:</strong> retaining the last few fault snapshots in non-volatile memory.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">10.3 Common Failure Modes and Mitigation</h2>
+    <table class="content-table">
+      <tr><th>Failure mode</th><th>Likely cause</th><th>Mitigation strategy</th></tr>
+      <tr><td>False prediction spikes</td><td>Noisy field data or weak dataset coverage.</td><td>Smoothing, confidence thresholds, and retraining with realistic edge cases.</td></tr>
+      <tr><td>Memory corruption</td><td>Buffer overrun, stack overflow, unsafe DMA handling.</td><td>Static analysis, buffer bounds, stack review, and test instrumentation.</td></tr>
+      <tr><td>Broken OTA update</td><td>Power loss during flash or invalid image.</td><td>Dual-bank firmware, validation, and rollback.</td></tr>
+      <tr><td>Sensor drift</td><td>Aging, temperature, or calibration loss.</td><td>Recalibration schedule, plausibility checks, and maintenance alerts.</td></tr>
+      <tr><td>Command spoofing</td><td>Weak authentication or open debug access.</td><td>Signed commands, device identity, and locked production interfaces.</td></tr>
+    </table>
+
+    <h2 class="sec">10.4 Minimal Maintenance Checklist</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>Version control</h4><p>Track firmware version, model version, and parameter version separately.</p></div>
+      <div class="info-card"><h4>Key management</h4><p>Define how keys are stored, provisioned, and rotated instead of hard-coding them carelessly.</p></div>
+      <div class="info-card"><h4>Field diagnostics</h4><p>Expose enough status codes or logs so problems can be diagnosed outside the lab.</p></div>
+      <div class="info-card"><h4>Recovery mode</h4><p>Always define what the operator can do after a bad update or repeated crash.</p></div>
+    </div>
+    <div class="type-link-row">
+      <a href="#" class="type-link nav-card" data-page="testing">Continue to testing</a>
+      <a href="#" class="type-link nav-card" data-page="conclusion">Jump to conclusion</a>
+    </div>
+
+    <h2 class="sec">10.5 Threat Model by Deployment Context</h2>
+    <table class="content-table">
+      <tr><th>Deployment context</th><th>Main attacker or failure source</th><th>What can go wrong</th><th>Priority control</th></tr>
+      <tr><td>Smart home</td><td>Local network abuse or weak app credentials</td><td>False commands, privacy leakage, unsafe automation triggers.</td><td>Authenticated commands, secure pairing, local-only fallback.</td></tr>
+      <tr><td>Industrial floor</td><td>Electrical noise, maintenance error, insider misuse</td><td>False anomaly reports or unsafe machine state.</td><td>Shielding, role-based access, strict fail-safe outputs.</td></tr>
+      <tr><td>Healthcare wearable</td><td>Sensor contact issues, user misuse, app sync errors</td><td>Missed alerts or misleading health summaries.</td><td>Signal-quality checks, clear warning states, conservative alert logic.</td></tr>
+      <tr><td>Remote field node</td><td>Weather, battery failure, physical tampering</td><td>Long offline periods, bad telemetry, or cloned device.</td><td>Enclosure hardening, brownout logic, signed updates.</td></tr>
+    </table>
+
+    <h2 class="sec">10.6 AI-Specific Security and Integrity Risks</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">Model Theft</span>
+        <h4>Extraction of trained weights</h4>
+        <p>If firmware or external memory can be dumped easily, the embedded model can be copied, analysed, or reused without authorization.</p>
+        <p><strong>Control:</strong> secure boot, encrypted storage, and production debug lock.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Adversarial Input</span>
+        <h4>Deliberate signal manipulation</h4>
+        <p>Noise, light patterns, crafted audio, or injected signal disturbances can mislead compact models more easily than expected.</p>
+        <p><strong>Control:</strong> input plausibility checks, sensor fusion, confidence thresholds.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Data Drift</span>
+        <h4>Model becomes stale over time</h4>
+        <p>The environment changes after deployment, but the embedded model remains fixed and slowly becomes less reliable.</p>
+        <p><strong>Control:</strong> retraining schedule, telemetry on false cases, model version tracking.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Unsafe Autonomy</span>
+        <h4>Over-trusting the prediction</h4>
+        <p>Teams sometimes convert model output directly into action without enough rule-based safety checks around it.</p>
+        <p><strong>Control:</strong> human override, conservative decision gates, dual-condition actuation.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">10.7 Reliability, Safety, and Security Are Not the Same</h2>
+    <table class="content-table">
+      <tr><th>Concept</th><th>Main question</th><th>Example in MCU AI project</th></tr>
+      <tr><td>Reliability</td><td>Does the system keep working correctly over time?</td><td>Node continues to sample and infer correctly across resets and temperature changes.</td></tr>
+      <tr><td>Safety</td><td>If the system fails, does it fail without causing harm?</td><td>Motor controller goes to safe stop when model confidence is low.</td></tr>
+      <tr><td>Security</td><td>Can the system resist unauthorized access or manipulation?</td><td>Only signed firmware updates are accepted and debug access is disabled.</td></tr>
+    </table>
+
+    <h2 class="sec">10.8 Production Readiness Checklist</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>Secure boot chain</h4><p>Confirm that only trusted firmware images can execute from reset.</p></div>
+      <div class="info-card"><h4>Measured fallback mode</h4><p>Document exactly how the device behaves when sensing or inference becomes unreliable.</p></div>
+      <div class="info-card"><h4>Recoverable update path</h4><p>Ensure that interrupted updates do not permanently brick the unit.</p></div>
+      <div class="info-card"><h4>Audit-friendly logs</h4><p>Store enough fault and version information for post-failure diagnosis.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-testing">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 11</div><h1>Testing &amp; Validation</h1></div></div>
+  <div class="container page-body">
+    <p class="body">An embedded AI project should prove more than model accuracy. It must show that the full firmware stack meets timing, memory, energy, and reliability expectations under realistic operating conditions.</p>
+
+    <h2 class="sec">11.1 What Must Be Measured?</h2>
+    <table class="content-table">
+      <tr><th>Metric</th><th>What it tells you</th><th>Typical measurement method</th></tr>
+      <tr><td>Accuracy</td><td>How often the model predicts correctly on relevant data.</td><td>Validation dataset, confusion matrix, class-wise analysis.</td></tr>
+      <tr><td>Inference latency</td><td>Whether the system reacts fast enough for the target use case.</td><td>Timer capture, GPIO toggling, profiler hooks.</td></tr>
+      <tr><td>Flash and RAM usage</td><td>Whether the build fits with safety margin.</td><td>Compiler map file and runtime stack inspection.</td></tr>
+      <tr><td>Power consumption</td><td>Battery impact in sleep, sensing, inference, and communication modes.</td><td>Power analyser or current measurement across states.</td></tr>
+      <tr><td>Robustness</td><td>How the system behaves under noise, missing samples, and edge cases.</td><td>Stress tests and field-like data injection.</td></tr>
+    </table>
+
+    <h2 class="sec">11.2 Validation Stages</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">Stage 1</span>
+        <h4>Offline model validation</h4>
+        <p>Check dataset quality, class confusion, and quantisation impact before firmware integration.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Stage 2</span>
+        <h4>Board-level integration</h4>
+        <p>Verify sensor sampling, buffer handling, preprocessing, and inference timing on actual hardware.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Stage 3</span>
+        <h4>System behaviour test</h4>
+        <p>Check how actuators, alerts, communication, and UI react to valid and invalid predictions.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Stage 4</span>
+        <h4>Field simulation or pilot test</h4>
+        <p>Expose the system to realistic temperature, vibration, motion, user behaviour, and connectivity limits.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">11.3 Acceptance Criteria Matrix</h2>
+    <table class="content-table">
+      <tr><th>Project area</th><th>Example acceptance target</th><th>Why it matters</th></tr>
+      <tr><td>Classification quality</td><td>Meet the minimum accuracy or recall required by the use case.</td><td>A critical class may matter more than average accuracy.</td></tr>
+      <tr><td>Timing</td><td>Inference plus action must finish inside the required reaction window.</td><td>Late predictions can be as harmful as wrong ones.</td></tr>
+      <tr><td>Memory margin</td><td>Leave spare headroom beyond the exact build size.</td><td>Future updates and failure recovery need capacity.</td></tr>
+      <tr><td>Power budget</td><td>Battery estimate must match the deployment duration goal.</td><td>A good model is useless if the device dies too soon.</td></tr>
+      <tr><td>Recovery behaviour</td><td>Device must recover cleanly from reset, watchdog events, and interrupted updates.</td><td>Long-term reliability depends on controlled failure handling.</td></tr>
+    </table>
+
+    <h2 class="sec">11.4 Recommended Evidence for Presentation or Viva</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>One benchmark table</h4><p>Put accuracy, latency, Flash, RAM, and power in one summary.</p></div>
+      <div class="info-card"><h4>One architecture slide</h4><p>Explain the path from sensor to inference to output clearly.</p></div>
+      <div class="info-card"><h4>One failure example</h4><p>Show what happens when confidence drops or sensor data becomes invalid.</p></div>
+      <div class="info-card"><h4>One improvement note</h4><p>State what would improve with a better dataset, stronger MCU, or more testing time.</p></div>
+    </div>
+    <div class="type-link-row">
+      <a href="#" class="type-link nav-card" data-page="roadmap">Back to roadmap</a>
+      <a href="#" class="type-link nav-card" data-page="conclusion">Open final chapter</a>
+    </div>
+
+    <h2 class="sec">11.5 Test Case Matrix by Subsystem</h2>
+    <table class="content-table">
+      <tr><th>Subsystem</th><th>What to test</th><th>Failure sign</th><th>Expected corrective action</th></tr>
+      <tr><td>Sensor capture</td><td>Sampling stability, missing frames, noise tolerance</td><td>Jitter, saturation, or invalid values</td><td>Filter tuning, sampling fix, or hardware recalibration</td></tr>
+      <tr><td>Pre-processing</td><td>Normalization, framing, feature extraction</td><td>Model sees wrong scale or corrupted window</td><td>Check mathematical pipeline against training setup</td></tr>
+      <tr><td>Inference runtime</td><td>Latency, repeatability, and memory use</td><td>Timeout, heap growth, or unstable output</td><td>Operator optimization, smaller model, static buffer review</td></tr>
+      <tr><td>Communication</td><td>Packet loss, retry logic, offline behaviour</td><td>Missed alerts or repeated duplicate events</td><td>Add buffering, acknowledgment logic, and offline mode</td></tr>
+      <tr><td>Output control</td><td>Relay/motor/display response to predicted states</td><td>Unsafe action or incorrect trigger timing</td><td>Rule-based gating and stronger interlock design</td></tr>
+    </table>
+
+    <h2 class="sec">11.6 Benchmark Reporting Template</h2>
+    <table class="content-table">
+      <tr><th>Metric group</th><th>Example fields to report</th><th>Why reviewers care</th></tr>
+      <tr><td>Model quality</td><td>Accuracy, precision, recall, confusion matrix highlights</td><td>Shows whether the AI result is actually meaningful.</td></tr>
+      <tr><td>Embedded cost</td><td>Flash used, RAM used, model size, buffer size</td><td>Proves the build fits on the chosen MCU.</td></tr>
+      <tr><td>Timing</td><td>Sensor period, preprocessing time, inference time, full loop time</td><td>Determines if the device can react in real time.</td></tr>
+      <tr><td>Energy</td><td>Sleep current, active current, transmit current, expected battery life</td><td>Important for portable and remote systems.</td></tr>
+      <tr><td>Stress behaviour</td><td>Result under noise, missing samples, temperature variation</td><td>Shows whether the design is robust beyond ideal conditions.</td></tr>
+    </table>
+
+    <h2 class="sec">11.7 Field Trial Workflow</h2>
+    <div class="timeline">
+      <div class="timeline-item"><div class="year">Step 1</div><h4>Instrument the device</h4><p>Add timing marks, event counters, confidence logging, and version identifiers before real-world trials begin.</p></div>
+      <div class="timeline-item"><div class="year">Step 2</div><h4>Run controlled scenarios</h4><p>Replay known conditions so the team can compare field outcomes with expected classes and thresholds.</p></div>
+      <div class="timeline-item"><div class="year">Step 3</div><h4>Capture failure cases</h4><p>Keep examples of false positives, false negatives, sensor dropouts, and communication loss for later review.</p></div>
+      <div class="timeline-item"><div class="year">Step 4</div><h4>Refine the weakest layer</h4><p>Decide whether the main weakness is data quality, preprocessing, model size, firmware logic, or hardware placement.</p></div>
+    </div>
+
+    <h2 class="sec">11.8 How to Interpret Weak Results</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">Low accuracy</span>
+        <h4>Check data before changing MCU</h4>
+        <p>Many weak results come from poor dataset quality or label ambiguity rather than insufficient hardware.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">High latency</span>
+        <h4>Profile the whole loop</h4>
+        <p>The bottleneck may be sensing or preprocessing rather than the model itself, so measure every stage separately.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Power too high</span>
+        <h4>Reduce active time</h4>
+        <p>Duty cycling, batching, sleep states, and event-driven inference often help more than just changing battery size.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Unstable behaviour</span>
+        <h4>Review concurrency and fault paths</h4>
+        <p>Interrupt storms, stack pressure, or communication retries can destabilize a system even when the model is fine.</p>
+      </article>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-conclusion">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 12</div><h1>Conclusion &amp; Viva Support</h1></div></div>
+  <div class="container page-body">
+    <p class="body">Modern microcontrollers are no longer limited to simple automation. With the right architecture, quantised models, and disciplined firmware design, they can support practical AI tasks locally in low-cost, low-power, and privacy-friendly systems.</p>
+
+    <h2 class="sec">12.1 Key Takeaways</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">Core idea</span>
+        <h4>MCUs can be intelligent edge nodes</h4>
+        <p>They combine sensing, control, and compact local computation in one embedded platform.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Modern shift</span>
+        <h4>TinyML made local inference practical</h4>
+        <p>Quantised models and optimized runtimes let small hardware perform useful classification and anomaly detection.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Engineering truth</span>
+        <h4>Deployment is about trade-offs</h4>
+        <p>Accuracy alone is not enough; memory, power, security, and maintenance also matter.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">Future scope</span>
+        <h4>AI-focused MCUs will keep expanding</h4>
+        <p>NPU-enabled MCUs and better toolchains will make local intelligence more common across industries.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">12.2 Final Summary Table</h2>
+    <table class="content-table">
+      <tr><th>Area</th><th>Main insight</th><th>Project relevance</th></tr>
+      <tr><td>Fundamentals</td><td>MCUs integrate CPU, memory, and I/O for dedicated control.</td><td>Base of every embedded system.</td></tr>
+      <tr><td>AI integration</td><td>Compact ML models can run directly on MCU-class hardware.</td><td>Enables edge intelligence with lower latency and better privacy.</td></tr>
+      <tr><td>Platforms</td><td>Arduino, ESP32, STM32, and Raspberry Pi serve different complexity levels.</td><td>Supports informed hardware selection.</td></tr>
+      <tr><td>Applications</td><td>Healthcare, home, agriculture, industry, and automotive all benefit from embedded AI.</td><td>Shows strong real-world relevance.</td></tr>
+      <tr><td>Deployment quality</td><td>Security, testing, and maintenance define whether the design is truly usable.</td><td>Elevates the project beyond a demo.</td></tr>
+    </table>
+
+    <h2 class="sec">12.3 Possible Viva Questions</h2>
+    <table class="content-table">
+      <tr><th>Question</th><th>What a strong answer should mention</th></tr>
+      <tr><td>Why choose a microcontroller instead of a full computer?</td><td>Low power, low cost, real-time control, and direct integration with sensors and actuators.</td></tr>
+      <tr><td>What is TinyML?</td><td>Machine-learning inference on small embedded devices using constrained memory and optimized runtimes.</td></tr>
+      <tr><td>Why is quantisation important?</td><td>It reduces model size and compute cost so the model fits on MCU hardware.</td></tr>
+      <tr><td>What are the main deployment challenges?</td><td>Limited RAM/Flash, field noise, power budget, security, and update reliability.</td></tr>
+      <tr><td>Which platform would you choose for your own project and why?</td><td>Relate the answer to sensors, compute load, latency target, communication, and budget.</td></tr>
+    </table>
+
+    <h2 class="sec">12.4 Next-Level Extension Ideas</h2>
+    <div class="info-grid">
+      <div class="info-card"><h4>Add live sensing</h4><p>Connect the project to real sensors and display live inference output.</p></div>
+      <div class="info-card"><h4>Add secure update flow</h4><p>Design a signed firmware update and rollback concept for the chosen device.</p></div>
+      <div class="info-card"><h4>Add benchmark comparison</h4><p>Compare two MCUs on latency, memory, and power using the same model.</p></div>
+      <div class="info-card"><h4>Add domain specialization</h4><p>Turn the project into a full healthcare, industrial, or agriculture case study.</p></div>
+    </div>
+    <div class="type-link-row">
+      <a href="#" class="type-link nav-card" data-page="home">Return to home</a>
+      <a href="#" class="type-link nav-card" data-page="security">Review security</a>
+      <a href="#" class="type-link nav-card" data-page="testing">Review testing</a>
+    </div>
+
+    <h2 class="sec">12.5 Chapter-Wise Recap</h2>
+    <table class="content-table">
+      <tr><th>Chapter</th><th>Main message</th><th>Why it matters in the final understanding</th></tr>
+      <tr><td>Introduction</td><td>Explained what MCUs and AI are, and why combining them matters.</td><td>Sets the problem context for the rest of the site.</td></tr>
+      <tr><td>History</td><td>Showed how embedded hardware evolved from simple chips to AI-ready nodes.</td><td>Builds academic continuity and technical background.</td></tr>
+      <tr><td>Types and platforms</td><td>Compared MCU families and practical boards.</td><td>Supports hardware choice and platform justification.</td></tr>
+      <tr><td>Embedded AI and applications</td><td>Connected TinyML concepts to actual use cases.</td><td>Proves the topic has practical value beyond theory.</td></tr>
+      <tr><td>Deployment, security, and testing</td><td>Added lifecycle thinking around real-world use.</td><td>Turns the project into a complete engineering proposal.</td></tr>
+    </table>
+
+    <h2 class="sec">12.6 Overall Advantages and Limitations</h2>
+    <table class="content-table">
+      <tr><th>Dimension</th><th>Advantage</th><th>Limitation</th></tr>
+      <tr><td>Cost</td><td>MCU-based systems can be deployed at large scale with low unit cost.</td><td>Very low-cost parts may not support more advanced models or secure features.</td></tr>
+      <tr><td>Latency</td><td>Local inference avoids network delay and enables fast responses.</td><td>Model complexity is constrained by compute budget.</td></tr>
+      <tr><td>Privacy</td><td>Sensor data can stay on-device or be reduced to small summaries.</td><td>Improper logging or telemetry can still leak sensitive information.</td></tr>
+      <tr><td>Power</td><td>Small devices can run on battery or energy-harvested power.</td><td>Always-on AI still demands careful duty cycling and optimization.</td></tr>
+      <tr><td>Maintainability</td><td>Modern OTA and modular firmware design can support long device life.</td><td>Poor update planning can make field maintenance difficult.</td></tr>
+    </table>
+
+    <h2 class="sec">12.7 Recommended Project Directions by Goal</h2>
+    <div class="type-card-grid">
+      <article class="type-card">
+        <span class="type-kicker">For easy demo</span>
+        <h4>Gesture or sound classification</h4>
+        <p>Low hardware complexity, clear output, and fast live demonstration make this ideal for class presentation.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">For academic depth</span>
+        <h4>Predictive maintenance node</h4>
+        <p>Good for discussing sensors, signal processing, anomaly detection, and industrial deployment constraints.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">For social impact</span>
+        <h4>Healthcare or agriculture assistant</h4>
+        <p>These topics make it easier to discuss accessibility, privacy, and low-cost edge intelligence.</p>
+      </article>
+      <article class="type-card">
+        <span class="type-kicker">For advanced implementation</span>
+        <h4>Secure connected MCU node</h4>
+        <p>Best if you want to highlight secure boot, OTA, telemetry, and full deployment thinking.</p>
+      </article>
+    </div>
+
+    <h2 class="sec">12.8 Viva Answer Strategy</h2>
+    <p class="body">A strong viva answer should connect concept, engineering trade-off, and practical example in one flow. Instead of giving short textbook definitions only, explain what the term means, why it matters in embedded systems, and where it appears in your project design.</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>Start with definition</h4><p>Give the formal meaning of the term or concept in one sentence.</p></div>
+      <div class="info-card"><h4>Add project relevance</h4><p>Relate the idea directly to your own MCU, model, sensor, or use case.</p></div>
+      <div class="info-card"><h4>State one trade-off</h4><p>Explain what is gained and what is sacrificed, such as speed vs power or cost vs memory.</p></div>
+      <div class="info-card"><h4>End with example</h4><p>Use one concrete device behaviour or deployment scenario to make the answer memorable.</p></div>
+    </div>
+  </div>
+</div>
+
+<template id="removed-sections">
+<div class="page" id="page-quiz">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 10</div><h1>MCQ Quiz — Test Your Knowledge</h1></div></div>
+  <div class="container page-body">
+    <p class="body">Answer all 10 questions and click <strong>Submit Quiz</strong> to see your score.</p>
+    <div id="quiz-form">
+
+      <div class="quiz-q" data-correct="b">
+        <p>Q1. What does MCU stand for?</p>
+        <label><input type="radio" name="q1" value="a"> Micro Computing Unit</label>
+        <label><input type="radio" name="q1" value="b"> Microcontroller Unit</label>
+        <label><input type="radio" name="q1" value="c"> Multi Control Unit</label>
+        <label><input type="radio" name="q1" value="d"> Micro Chip Unit</label>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="c">
+        <p>Q2. Which architecture uses SEPARATE buses for program and data memory?</p>
+        <label><input type="radio" name="q2" value="a"> Von Neumann</label>
+        <label><input type="radio" name="q2" value="b"> CISC</label>
+        <label><input type="radio" name="q2" value="c"> Harvard</label>
+        <label><input type="radio" name="q2" value="d"> RISC-V</label>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="a">
+        <p>Q3. TinyML refers to:</p>
+        <label><input type="radio" name="q3" value="a"> Machine learning inference on microcontrollers with &lt;1MB RAM</label>
+        <label><input type="radio" name="q3" value="b"> A small version of Python ML libraries</label>
+        <label><input type="radio" name="q3" value="c"> Cloud-based ML with minimal latency</label>
+        <label><input type="radio" name="q3" value="d"> Machine learning using FPGA chips only</label>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="b">
+        <p>Q4. The first microcontroller was:</p>
+        <label><input type="radio" name="q4" value="a"> Intel 8086</label>
+        <label><input type="radio" name="q4" value="b"> Intel 8048</label>
+        <label><input type="radio" name="q4" value="c"> Intel 4004</label>
+        <label><input type="radio" name="q4" value="d"> Motorola 6800</label>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="d">
+        <p>Q5. Which MCU is used on the standard Arduino Uno board?</p>
+        <label><input type="radio" name="q5" value="a"> ESP32</label>
+        <label><input type="radio" name="q5" value="b"> STM32F4</label>
+        <label><input type="radio" name="q5" value="c"> nRF52840</label>
+        <label><input type="radio" name="q5" value="d"> ATmega328P</label>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="c">
+        <p>Q6. Quantisation in TinyML primarily helps to:</p>
+        <label><input type="radio" name="q6" value="a"> Increase model accuracy</label>
+        <label><input type="radio" name="q6" value="b"> Add more training data</label>
+        <label><input type="radio" name="q6" value="c"> Reduce model size and inference time</label>
+        <label><input type="radio" name="q6" value="d"> Connect to cloud faster</label>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="a">
+        <p>Q7. Which Raspberry Pi processor uses Cortex-A72 cores?</p>
+        <label><input type="radio" name="q7" value="a"> Raspberry Pi 4 Model B (BCM2711)</label>
+        <label><input type="radio" name="q7" value="b"> Raspberry Pi Zero W</label>
+        <label><input type="radio" name="q7" value="c"> Raspberry Pi 3 Model A+</label>
+        <label><input type="radio" name="q7" value="d"> Raspberry Pi Pico</label>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="b">
+        <p>Q8. EEPROM in a microcontroller is used for:</p>
+        <label><input type="radio" name="q8" value="a"> Storing the main program code</label>
+        <label><input type="radio" name="q8" value="b"> Non-volatile data that survives power loss (config, calibration)</label>
+        <label><input type="radio" name="q8" value="c"> Fast runtime variable storage</label>
+        <label><input type="radio" name="q8" value="d"> Bootloader execution</label>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="d">
+        <p>Q9. Neuromorphic computing is inspired by:</p>
+        <label><input type="radio" name="q9" value="a"> The structure of transistors</label>
+        <label><input type="radio" name="q9" value="b"> Classical Boolean logic gates</label>
+        <label><input type="radio" name="q9" value="c"> Von Neumann architecture</label>
+        <label><input type="radio" name="q9" value="d"> The structure and function of the human brain</label>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div class="quiz-q" data-correct="c">
+        <p>Q10. TensorFlow Lite Micro is primarily used for:</p>
+        <label><input type="radio" name="q10" value="a"> Training neural networks on GPU clusters</label>
+        <label><input type="radio" name="q10" value="b"> Full TensorFlow deployment on servers</label>
+        <label><input type="radio" name="q10" value="c"> Running ML inference on microcontrollers with minimal memory</label>
+        <label><input type="radio" name="q10" value="d"> Mobile phone deep learning</label>
+        <div class="quiz-result"></div>
+      </div>
+
+      <div style="margin-top:24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+        <button class="btn" onclick="submitQuiz()">Submit Quiz</button>
+        <button class="btn" style="background:#6b7280;" onclick="resetQuiz()">Reset</button>
+        <div id="quiz-score" style="font-size:1.1rem;font-weight:700;color:var(--blue-dark);"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE 11: REFERENCES                       -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-references">
+  <div class="page-hero"><div class="container"><div class="breadcrumb">Home → Chapter 11</div><h1>References</h1></div></div>
+  <div class="container page-body">
+    <h2 class="sec">Books &amp; Textbooks</h2>
+    <ol style="padding-left:20px;font-size:0.9rem;color:var(--text-sec);line-height:2;">
+      <li>Ramesh S. Gaonkar, <em>Microprocessor Architecture, Programming, and Applications with the 8085</em>, Penram International, 6th Ed.</li>
+      <li>Muhammad Ali Mazidi, <em>The 8051 Microcontroller and Embedded Systems</em>, Pearson Education, 2nd Ed.</li>
+      <li>Peter Norvig &amp; Stuart Russell, <em>Artificial Intelligence: A Modern Approach</em>, Pearson, 4th Ed., 2020.</li>
+      <li>David Patterson &amp; John Hennessy, <em>Computer Organization and Design: ARM Edition</em>, Morgan Kaufmann, 2016.</li>
+      <li>Pete Warden &amp; Daniel Situnayake, <em>TinyML: Machine Learning with TensorFlow Lite on Arduino and Ultra-Low-Power Microcontrollers</em>, O'Reilly Media, 2020.</li>
+    </ol>
+
+    <h2 class="sec">Online Resources</h2>
+    <ol start="6" style="padding-left:20px;font-size:0.9rem;color:var(--text-sec);line-height:2;">
+      <li>TensorFlow Lite for Microcontrollers — <em>tensorflow.org/lite/microcontrollers</em></li>
+      <li>Edge Impulse Documentation — <em>docs.edgeimpulse.com</em></li>
+      <li>Arduino Official Documentation — <em>docs.arduino.cc</em></li>
+      <li>Raspberry Pi Documentation — <em>www.raspberrypi.com/documentation</em></li>
+      <li>ARM Cortex-M Technical Reference — <em>developer.arm.com</em></li>
+      <li>Espressif ESP32 Technical Reference Manual — <em>docs.espressif.com</em></li>
+      <li>STMicroelectronics STM32 Reference Manuals — <em>st.com/stm32</em></li>
+    </ol>
+
+    <h2 class="sec">Research Papers</h2>
+    <ol start="13" style="padding-left:20px;font-size:0.9rem;color:var(--text-sec);line-height:2;">
+      <li>Warden, P. (2019). "Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition." <em>arXiv:1804.03209</em></li>
+      <li>Banbury, C. et al. (2021). "MLPerf Tiny Benchmark." <em>NeurIPS 2021 Datasets and Benchmarks Track.</em></li>
+      <li>Lin, J. et al. (2020). "MCUNet: Tiny Deep Learning on IoT Devices." <em>NeurIPS 2020.</em></li>
+      <li>Schuman, C. et al. (2022). "Opportunities for Neuromorphic Computing Algorithms and Applications." <em>Nature Computational Science.</em></li>
+    </ol>
+
+    <div class="def-box" style="margin-top:32px;">
+      <strong>Academic Declaration</strong>
+      This project was prepared as a coursework submission for <strong>ES209 — Digital Electronics and Micro Processors</strong>, BCA 3rd Year, Semester II, Section B, at ICFAI University, Tripura. All content is compiled for educational purposes.
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+</template>
+<footer class="site-footer">
+  <div class="container footer-minimal">
+    <strong>AI &amp; Microcontrollers</strong>
+    <span>ES209 - Digital Electronics and Micro Processors</span>
+    <span>BCA 3rd Year, Sem II, Section B</span>
+    <span>ICFAI University, Tripura</span>
+  </div>
+</footer>
+
+<!-- ══ JAVASCRIPT ══ -->
+<script>
+  // ── Navigation ──
+  const siteHeader = document.querySelector('.site-header');
+
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
+    const target = document.getElementById('page-' + pageId);
+    if (target) { target.classList.add('active'); window.scrollTo(0,0); }
+    const link = document.querySelector('.nav-link[data-page="' + pageId + '"]');
+    if (link) link.classList.add('active');
+    if (siteHeader) siteHeader.classList.remove('is-hidden');
+  }
+
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); showPage(a.dataset.page); });
+  });
+  document.querySelectorAll('.nav-card').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); showPage(a.dataset.page); });
+  });
+
+  let lastScrollY = window.scrollY;
+  let headerTicking = false;
+
+  function updateHeaderVisibility() {
+    if (!siteHeader) {
+      headerTicking = false;
+      return;
+    }
+
+    const currentScrollY = window.scrollY;
+    const scrollDelta = currentScrollY - lastScrollY;
+
+    if (currentScrollY < 88 || scrollDelta < 0) {
+      siteHeader.classList.remove('is-hidden');
+    } else if (currentScrollY > 140 && scrollDelta > 6) {
+      siteHeader.classList.add('is-hidden');
+    }
+
+    lastScrollY = currentScrollY;
+    headerTicking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (headerTicking) return;
+    headerTicking = true;
+    window.requestAnimationFrame(updateHeaderVisibility);
+  }, { passive: true });
+
+  ['page-quiz', 'page-references', 'page-gallery'].forEach(id => {
+    const page = document.getElementById(id);
+    if (page) page.remove();
+  });
+
+  document.querySelectorAll('.diagram').forEach(el => el.remove());
+
+  // ── Quiz ──
+  function submitQuiz() {
+    const qs = document.querySelectorAll('.quiz-q');
+    let score = 0;
+    qs.forEach(q => {
+      const name = q.querySelector('input').name;
+      const selected = q.querySelector('input:checked');
+      const resultEl = q.querySelector('.quiz-result');
+      resultEl.style.display = 'block';
+      if (selected && selected.value === q.dataset.correct) {
+        score++;
+        resultEl.className = 'quiz-result correct';
+        resultEl.textContent = '✅ Correct!';
+      } else {
+        resultEl.className = 'quiz-result wrong';
+        const correctLabel = q.querySelector('input[value="' + q.dataset.correct + '"]').parentElement.textContent.trim();
+        resultEl.textContent = '❌ Wrong. Correct answer: ' + correctLabel;
+      }
+    });
+    document.getElementById('quiz-score').textContent = 'Score: ' + score + ' / ' + qs.length;
+  }
+
+  function resetQuiz() {
+    document.querySelectorAll('.quiz-q input').forEach(i => i.checked = false);
+    document.querySelectorAll('.quiz-result').forEach(r => { r.style.display='none'; r.textContent=''; });
+    document.getElementById('quiz-score').textContent = '';
+  }
+
+  const footer = document.querySelector('footer.site-footer');
+  if (footer) {
+    footer.innerHTML = `
+      <div class="container footer-minimal">
+        <strong>AI &amp; Microcontrollers</strong>
+        <span>ES209 - Digital Electronics and Micro Processors</span>
+        <span>BCA 3rd Year, Sem II, Section B</span>
+        <span>ICFAI University, Tripura</span>
+      </div>`;
+  }
+
+  const aboutPanel = document.querySelector('#page-home .about-panel');
+  if (aboutPanel) {
+    const aboutCopy = aboutPanel.querySelector('p');
+    if (aboutCopy) {
+      aboutCopy.removeAttribute('style');
+      aboutCopy.innerHTML = 'This static website is a coursework submission for <strong>ES209 - Digital Electronics and Micro Processors</strong> at ICFAI University, Tripura. It covers 12 content sections exploring the integration of Artificial Intelligence with Microcontroller technology, including architecture, programming platforms, embedded AI (TinyML), and real-world use cases.';
+    }
+
+    if (!aboutPanel.querySelector('.about-meta')) {
+      const meta = document.createElement('div');
+      meta.className = 'about-meta';
+      meta.innerHTML = `
+        <span>ICFAI University, Tripura</span>
+        <span>BCA 3rd Year &middot; Semester II</span>
+        <span>Digital Electronics and Micro Processors</span>`;
+      aboutPanel.appendChild(meta);
+    }
+  }
+</script>
+</body>
+</html>
