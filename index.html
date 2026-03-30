@@ -216,6 +216,7 @@
     min-height: 100vh;
     line-height: 1.75;
     position: relative;
+    overflow-x: hidden;
   }
 
   body::before {
@@ -231,6 +232,81 @@
   }
 
   a { color: inherit; }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .mobile-nav-bar,
+  .nav-toggle {
+    display: none;
+  }
+
+  .mobile-brand {
+    text-decoration: none;
+  }
+
+  .mobile-brand strong {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.02rem;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--blue-mid);
+  }
+
+  .mobile-brand span {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.66rem;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-sec);
+  }
+
+  .nav-toggle {
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(17, 33, 59, 0.1);
+    border-radius: 16px;
+    background: rgba(47, 128, 237, 0.06);
+    color: var(--blue-mid);
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .nav-toggle:hover {
+    background: rgba(47, 128, 237, 0.12);
+    border-color: rgba(47, 128, 237, 0.22);
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .site-header.nav-open .nav-toggle span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .site-header.nav-open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .site-header.nav-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
 
   .site-header {
     background: rgba(255, 255, 255, 0.92);
@@ -445,6 +521,9 @@
   }
 
   .hero-meta .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: rgba(255, 255, 255, 0.09);
     border: 1px solid rgba(255, 255, 255, 0.14);
     padding: 8px 14px;
@@ -1307,6 +1386,57 @@
     .cards-grid .card:first-child { grid-column: span 1; }
   }
 
+  @media (max-width: 860px) {
+    .mobile-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px 12px;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      flex: 0 0 auto;
+    }
+
+    nav.site-nav {
+      display: none;
+      padding: 0 18px 18px;
+    }
+
+    .site-header.nav-open nav.site-nav {
+      display: block;
+    }
+
+    nav.site-nav ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      min-width: 0;
+      gap: 8px;
+      padding: 0;
+      overflow: visible;
+    }
+
+    nav.site-nav ul li {
+      min-width: 0;
+    }
+
+    nav.site-nav ul li a {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(47, 128, 237, 0.05);
+      border-color: rgba(47, 128, 237, 0.08);
+      white-space: normal;
+      line-height: 1.35;
+    }
+  }
+
   @media (max-width: 780px) {
     .page-body {
       padding: 28px 22px 36px;
@@ -1316,6 +1446,24 @@
     .page-hero { padding: 36px 0 52px; }
     .hero { padding: 76px 0 64px; }
     .hero-stats { grid-template-columns: 1fr; }
+    .hero-shell { gap: 24px; }
+    .hero-copy {
+      max-width: none;
+      text-align: center;
+    }
+    .hero-kicker {
+      justify-content: center;
+      text-align: center;
+    }
+    .hero p {
+      max-width: none;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-actions,
+    .hero-meta {
+      justify-content: center;
+    }
   }
 
   @media (max-width: 640px) {
@@ -1334,16 +1482,184 @@
 
     .site-title { font-size: 1.08rem; }
     .site-subtitle { font-size: 10px; }
-    nav ul { padding: 6px 14px 10px; }
-    nav ul li a { padding: 7px 10px; font-size: 12px; }
-    .hero h1 { font-size: 2.15rem; }
+    nav.site-nav { padding: 0 18px 18px; }
+    nav.site-nav ul {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    nav.site-nav ul li a {
+      min-height: 48px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+    }
+    .hero {
+      padding: 68px 0 52px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 1.95rem;
+      line-height: 1.08;
+    }
     .hero-actions, .hero-meta { gap: 10px; }
     .hero-btn { width: 100%; }
-    .hero-panel { padding: 22px; border-radius: 22px; }
-    .page-hero h1 { font-size: 1.68rem; }
-    h2.sec { font-size: 1.2rem; }
+    .hero-panel {
+      padding: 20px;
+      border-radius: 22px;
+      text-align: left;
+    }
+    .hero-meta .chip {
+      width: 100%;
+      justify-content: center;
+    }
+    .home-shell {
+      margin-top: -18px;
+      padding-bottom: 42px;
+    }
+    .cards-grid,
+    .info-grid,
+    .gallery-grid,
+    .type-card-grid,
+    .type-family-grid,
+    .type-jump-grid,
+    .history-image-grid,
+    .history-era-grid,
+    .milestone-grid {
+      grid-template-columns: 1fr;
+    }
+    .card,
+    .about-panel,
+    .def-box,
+    .highlight,
+    .quiz-q,
+    .type-card,
+    .info-card,
+    .gallery-item,
+    .timeline-item,
+    .content-figure,
+    .milestone-card {
+      border-radius: 18px;
+    }
+    .page-body {
+      margin-top: -18px;
+      margin-bottom: 40px;
+      padding: 22px 16px 28px;
+      border-radius: 20px;
+    }
+    .page-hero {
+      padding: 30px 0 44px;
+    }
+    .page-hero h1 {
+      font-size: 1.55rem;
+      line-height: 1.12;
+    }
+    .page-hero .breadcrumb {
+      font-size: 0.72rem;
+      line-height: 1.4;
+    }
+    h2.sec {
+      align-items: flex-start;
+      font-size: 1.08rem;
+      line-height: 1.25;
+    }
+    h2.sec::before {
+      width: 12px;
+      height: 12px;
+      margin-top: 4px;
+      box-shadow: 0 0 0 6px rgba(47, 128, 237, 0.08);
+    }
+    .type-link {
+      width: 100%;
+    }
+    table.content-table {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 18px;
+    }
+    table.content-table th,
+    table.content-table td {
+      min-width: 140px;
+      padding: 10px 12px;
+      word-break: break-word;
+    }
+    .timeline-item {
+      padding: 16px 16px 16px 20px;
+    }
+    .timeline-item::before {
+      left: 14px;
+      top: 20px;
+    }
+    .timeline-item::after {
+      left: 18px;
+      top: 32px;
+    }
+    .timeline-item .year,
+    .timeline-item h4,
+    .timeline-item p {
+      padding-left: 18px;
+    }
     .gallery-img { height: 160px; }
     .footer-grid { padding: 28px 18px 32px; }
+    .footer-minimal {
+      flex-direction: column;
+      gap: 6px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .mobile-nav-bar {
+      padding: 12px 14px 10px;
+    }
+
+    .container { padding: 0 14px; }
+
+    nav.site-nav {
+      padding: 0 14px 14px;
+    }
+
+    .hero {
+      padding: 60px 0 44px;
+    }
+
+    .hero h1 {
+      font-size: 1.72rem;
+    }
+
+    .hero-panel {
+      padding: 18px;
+    }
+
+    .hero-stats div,
+    .card,
+    .about-panel,
+    .def-box,
+    .highlight,
+    .quiz-q,
+    .type-card,
+    .info-card,
+    .gallery-info,
+    .timeline-item {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    .page-body {
+      padding: 20px 14px 24px;
+    }
+
+    table.content-table th,
+    table.content-table td {
+      min-width: 128px;
+      padding: 9px 10px;
+    }
   }
 </style>
 </head>
@@ -1351,8 +1667,19 @@
 
 <!-- ══ HEADER ══ -->
 <header class="site-header">
-  <nav>
-    <ul>
+  <div class="mobile-nav-bar">
+    <a href="#" class="mobile-brand nav-card" data-page="home">
+      <strong>AI &amp; Microcontrollers</strong>
+      <span>ES209 Project Menu</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-list" aria-label="Toggle project navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+  <nav class="site-nav" aria-label="Project navigation">
+    <ul id="site-nav-list">
       <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
       <li><a href="#" class="nav-link" data-page="intro">1. Intro</a></li>
       <li><a href="#" class="nav-link" data-page="history">2. History</a></li>
@@ -3231,6 +3558,18 @@
 <script>
   // ── Navigation ──
   const siteHeader = document.querySelector('.site-header');
+  const navToggle = document.querySelector('.nav-toggle');
+  const mobileNavMedia = window.matchMedia('(max-width: 860px)');
+
+  function setMobileNav(open) {
+    if (!siteHeader) return;
+
+    siteHeader.classList.toggle('nav-open', open);
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    siteHeader.classList.remove('is-hidden');
+  }
 
   function showPage(pageId) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -3239,7 +3578,26 @@
     if (target) { target.classList.add('active'); window.scrollTo(0,0); }
     const link = document.querySelector('.nav-link[data-page="' + pageId + '"]');
     if (link) link.classList.add('active');
-    if (siteHeader) siteHeader.classList.remove('is-hidden');
+    setMobileNav(false);
+  }
+
+  if (navToggle) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = siteHeader ? siteHeader.classList.contains('nav-open') : false;
+      setMobileNav(!isOpen);
+    });
+  }
+
+  function syncNavigationLayout() {
+    if (!mobileNavMedia.matches) {
+      setMobileNav(false);
+    }
+  }
+
+  if (typeof mobileNavMedia.addEventListener === 'function') {
+    mobileNavMedia.addEventListener('change', syncNavigationLayout);
+  } else if (typeof mobileNavMedia.addListener === 'function') {
+    mobileNavMedia.addListener(syncNavigationLayout);
   }
 
   document.querySelectorAll('.nav-link').forEach(a => {
@@ -3247,6 +3605,15 @@
   });
   document.querySelectorAll('.nav-card').forEach(a => {
     a.addEventListener('click', e => { e.preventDefault(); showPage(a.dataset.page); });
+  });
+
+  document.addEventListener('click', e => {
+    if (!mobileNavMedia.matches || !siteHeader || !siteHeader.classList.contains('nav-open')) return;
+    if (!siteHeader.contains(e.target)) setMobileNav(false);
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setMobileNav(false);
   });
 
   let lastScrollY = window.scrollY;
@@ -3260,6 +3627,13 @@
 
     const currentScrollY = window.scrollY;
     const scrollDelta = currentScrollY - lastScrollY;
+
+    if (siteHeader.classList.contains('nav-open')) {
+      siteHeader.classList.remove('is-hidden');
+      lastScrollY = currentScrollY;
+      headerTicking = false;
+      return;
+    }
 
     if (currentScrollY < 88 || scrollDelta < 0) {
       siteHeader.classList.remove('is-hidden');

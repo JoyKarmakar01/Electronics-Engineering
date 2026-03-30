@@ -1,6 +1,18 @@
 
   // ── Navigation ──
   const siteHeader = document.querySelector('.site-header');
+  const navToggle = document.querySelector('.nav-toggle');
+  const mobileNavMedia = window.matchMedia('(max-width: 860px)');
+
+  function setMobileNav(open) {
+    if (!siteHeader) return;
+
+    siteHeader.classList.toggle('nav-open', open);
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    siteHeader.classList.remove('is-hidden');
+  }
 
   function showPage(pageId) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -9,7 +21,26 @@
     if (target) { target.classList.add('active'); window.scrollTo(0,0); }
     const link = document.querySelector('.nav-link[data-page="' + pageId + '"]');
     if (link) link.classList.add('active');
-    if (siteHeader) siteHeader.classList.remove('is-hidden');
+    setMobileNav(false);
+  }
+
+  if (navToggle) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = siteHeader ? siteHeader.classList.contains('nav-open') : false;
+      setMobileNav(!isOpen);
+    });
+  }
+
+  function syncNavigationLayout() {
+    if (!mobileNavMedia.matches) {
+      setMobileNav(false);
+    }
+  }
+
+  if (typeof mobileNavMedia.addEventListener === 'function') {
+    mobileNavMedia.addEventListener('change', syncNavigationLayout);
+  } else if (typeof mobileNavMedia.addListener === 'function') {
+    mobileNavMedia.addListener(syncNavigationLayout);
   }
 
   document.querySelectorAll('.nav-link').forEach(a => {
@@ -17,6 +48,15 @@
   });
   document.querySelectorAll('.nav-card').forEach(a => {
     a.addEventListener('click', e => { e.preventDefault(); showPage(a.dataset.page); });
+  });
+
+  document.addEventListener('click', e => {
+    if (!mobileNavMedia.matches || !siteHeader || !siteHeader.classList.contains('nav-open')) return;
+    if (!siteHeader.contains(e.target)) setMobileNav(false);
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setMobileNav(false);
   });
 
   let lastScrollY = window.scrollY;
@@ -30,6 +70,13 @@
 
     const currentScrollY = window.scrollY;
     const scrollDelta = currentScrollY - lastScrollY;
+
+    if (siteHeader.classList.contains('nav-open')) {
+      siteHeader.classList.remove('is-hidden');
+      lastScrollY = currentScrollY;
+      headerTicking = false;
+      return;
+    }
 
     if (currentScrollY < 88 || scrollDelta < 0) {
       siteHeader.classList.remove('is-hidden');
